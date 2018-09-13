@@ -6,7 +6,7 @@ Ce wiki est destiné aux étudiants dlm3 qui suivent le cours de développement 
 * [[Liste des projets|Projets-2018-2019]]
 * Slides du cours : https://he-arc.github.io/slides-devweb/ (et sur le réseau de l'école)
 * Chat : https://gitter.im/HE-Arc (lié à l'entité HE-Arc gh)
-* Informations sur le serveur de [[déploiement|deploy]]
+* Informations sur le serveur de [[déploiement|Deploiement]]
 * [[Ressources]]
 
 ## Archives années précédentes

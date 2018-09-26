@@ -53,7 +53,7 @@
 * http://color.adobe.com/fr/explore/most-popular/?time=all
 * [A game to learn CSS flexbox](http://flexboxfroggy.com/)
 * [A Simple Web Developer’s Guide To Color](https://www.smashingmagazine.com/2016/04/web-developer-guide-color/)
-* [Front-end developement checklist] (https://github.com/thedaviddias/Front-End-Checklist)
+* [Front-end developement checklist](https://github.com/thedaviddias/Front-End-Checklist)
 
 ## Angular
 * [AngularJS expliqué en patrons de conception, partie 1](http://wassimchegham.com/blog/angularjs-explique-en-patrons-de-conception-design-pattern-episode-1)

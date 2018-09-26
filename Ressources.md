@@ -55,9 +55,6 @@
 * [A Simple Web Developer’s Guide To Color](https://www.smashingmagazine.com/2016/04/web-developer-guide-color/)
 * [Front-end developement checklist](https://github.com/thedaviddias/Front-End-Checklist)
 
-## Angular
-* [AngularJS expliqué en patrons de conception, partie 1](http://wassimchegham.com/blog/angularjs-explique-en-patrons-de-conception-design-pattern-episode-1)
-
 ## Fonts, images, icônes
 * http://wordmark.it/
 * http://www.typ.io/

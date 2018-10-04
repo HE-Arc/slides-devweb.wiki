@@ -5,6 +5,7 @@
 * https://github.com/HE-Arc/
 
 ## Maquettes
+* https://wireframe.cc
 * https://moqups.com/
 * http://www.invisionapp.com/ (gratuit pour 1 maquette)
 * https://balsamiq.com/ ([chrome app](https://chrome.google.com/webstore/detail/balsamiq-mockups-3/iedapplgopkgngalkbailjoikghljkki))
@@ -14,7 +15,7 @@
 * http://codebeautify.org/
 * [Issues](https://guides.github.com/features/issues/) dans github
 * https://education.github.com/pack
-* [Ajout d'images aux wikis github](http://solutionoptimist.com/2013/12/28/awesome-github-tricks/)
+* [Ajout d'images aux wikis github sans les ajouter au dépôt] : [1](https://gist.github.com/subfuzion/0d3f19c4f780a7d75ba2),  [2](https://github.com/RWTH-EBC/AixLib/wiki/How-to:-Add-images-to-the-Wiki), [3](https://web.archive.org/web/20170624175432/http://solutionoptimist.com/2013/12/28/awesome-github-tricks/)
 * http://brackets.io/
 * http://vanilla-js.com/
 * http://www.eclipse.org/orion/

@@ -8,7 +8,7 @@
 * https://wireframe.cc
 * https://moqups.com/
 * http://www.invisionapp.com/ (gratuit pour 1 maquette)
-* https://balsamiq.com/ ([chrome app](https://chrome.google.com/webstore/detail/balsamiq-mockups-3/iedapplgopkgngalkbailjoikghljkki))
+* https://balsamiq.com/
 * [Différences](http://fr.slideshare.net/mtreder/wireframing-prototyping-mockuping) entre wireframe, mockup et prototype
 
 ## Developpement

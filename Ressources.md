@@ -21,7 +21,7 @@
 * http://vanilla-js.com/
 * http://www.eclipse.org/orion/
 * https://www.edx.org/course/html5-part-1-html5-coding-essentials-w3cx-html5-1x
-* https://www.youtube.com/watch?v=_JOP8rcDjJE : Très bonne vidéos complète de 12 minutes sur les promesses en JS
+* https://www.youtube.com/watch?v=_JOP8rcDjJE : Très bonne vidéo complète de 12 minutes sur les promesses en JS
 
 ### Laravel
 * https://laragon.org/

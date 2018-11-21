@@ -27,6 +27,7 @@
 ### Laravel
 * https://laragon.org/
 * https://laracasts.com/series/laravel-5-fundamentals
+* https://www.youtube.com/watch?v=MF0jFKvS4SI : Excellente vidéo sur la la structure et la simplification des "controlleurs"!
 
 ### Rails
 * [Ruby on Rails Guides](http://guides.rubyonrails.org/) (5.0.1)

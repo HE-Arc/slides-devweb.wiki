@@ -59,6 +59,7 @@
 * [A game to learn CSS flexbox](http://flexboxfroggy.com/)
 * [A Simple Web Developer’s Guide To Color](https://www.smashingmagazine.com/2016/04/web-developer-guide-color/)
 * [Front-end developement checklist](https://github.com/thedaviddias/Front-End-Checklist)
+* [How to fix a bad user interface](http://scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack)
 
 ## Fonts, images, icônes
 * http://wordmark.it/

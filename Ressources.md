@@ -3,13 +3,18 @@
 ## Cours
 * https://gitter.im/HE-Arc
 * https://github.com/HE-Arc/
+* https://he-arc.github.io/
 
 ## Maquettes
+* https://www.draw.io/
 * https://wireframe.cc
+* https://ninjamock.com (essai gratuit, marquage)
 * https://moqups.com/
 * http://www.invisionapp.com/ (gratuit pour 1 maquette)
 * https://balsamiq.com/
+* https://idoc.mockplus.com/ (10 projets gratuits)
 * https://pencil.evolus.vn/
+* https://www.figma.com
 * [Différences](http://fr.slideshare.net/mtreder/wireframing-prototyping-mockuping) entre wireframe, mockup et prototype
 
 ## Developpement

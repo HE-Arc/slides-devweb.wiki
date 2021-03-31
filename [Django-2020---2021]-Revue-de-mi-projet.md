@@ -38,9 +38,15 @@ Ne faîtes pas vos call axios dans vos fichiers .vue. Créez des actions dans vo
 
 ## Général
 
-### gitignore
+### .gitignore
 
 Je vois pas mal de groupe générer ses gitignore à la main. Si jamais il existe pas mal d'outils bien pratique, pour n'en citer qu'un [gitignore.io](https://www.toptal.com/developers/gitignore)
+
+### .env
+
+Je n'ai pas vu beaucoup de .env dans vos projets, pourtant c'est une bonne pratique autant frontend que backend. Il s'agit d'un fichier se nommant .env qui n'est PAS push sur git et il vous permet d'y mettre des variables contenant des mots de passes ou d'autres valeurs qui ne devrait pas être push. Vous pourriez également y mettre des variables contenant une config pour votre setup local et une autre config pour votre setup en prod. Un fichier .env.example est souvent créé avec des valeurs par défaut que les gens doivent ensuite copier/coller et renommer en .env pour avoir leur config. Pour chaque Framework l'utilisation de ce fichier est différent et il existe une multitude de méthode pour mettre cela en place. Je vous résume mon expérience ici :
+- Django : installer django-environ
+- VueJS : Cela dépend de l'intégration de votre VueJS dans votre projet, allez checker [ici](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) pour voir si cela pourrait vous aider. Sinon trouvez une solution approprié à vos besoins.
 
 ## Plus
 

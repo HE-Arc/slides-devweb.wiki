@@ -48,6 +48,64 @@ Je n'ai pas vu beaucoup de .env dans vos projets, pourtant c'est une bonne prati
 - Django : installer django-environ
 - VueJS : Cela dépend de l'intégration de votre VueJS dans votre projet, allez checker [ici](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) pour voir si cela pourrait vous aider. Sinon trouvez une solution approprié à vos besoins.
 
+### if/else vs if/return
+
+Préféré if/return plutôt que if/else quand cela est possible. Pour illustrer, voici 2 versions d'un code similaire écrit de 2 manières différentes. La version 1 est la version classique d'écrire ce code. La version 2 est identique d'un point de vue performance, par contre elle ajoute beaucoup de lisibilité ! Essayez de préférer la version 2 quand cela est possible.
+
+Version 1 avec if/else
+```js
+def try_signup(request):
+    if request.user.is_authenticated:
+        return JsonResponse({'error': True, 'msg': 'already_connected'})
+    if request.method == 'POST':
+        if 'username' in request.POST and 'password' in request.POST:
+            username = request.POST['username']
+            password = request.POST['password']
+            if len(username) >= 3 and len(password) >= 3:
+                doesExist = User.objects.filter(username=username).exists()
+                if not doesExist:
+                    user = User.objects.create_user(username, password=password)
+                    # user = authenticate(username=username, password=password)
+                    auth_login(request, user)
+                    return JsonResponse({'error': False, 'msg': 'signed'})
+                else:
+                    return JsonResponse({'error': True, 'msg': 'user_already_exist'})
+            else:
+                return JsonResponse({'error': True, 'msg': 'invalid_data'})
+        else:
+            return JsonResponse({'error': True, 'msg': 'invalid_post'})
+    else:
+        return JsonResponse({'error': True, 'msg': 'invalid_request'})
+```
+
+Version 2 avec if/return
+```js
+def try_signup(request):
+    if request.user.is_authenticated:
+        return JsonResponse({'error': True, 'msg': 'already_connected'})
+
+    if request.method != 'POST':
+        return JsonResponse({'error': True, 'msg': 'invalid_request'})
+    
+    if 'username' not in request.POST or 'password' not in request.POST:
+        return JsonResponse({'error': True, 'msg': 'invalid_post'})
+
+    username = request.POST['username']
+    password = request.POST['password']
+
+    if len(username) < 3 or len(password) < 3:
+        return JsonResponse({'error': True, 'msg': 'invalid_data'})
+    
+    doesExist = User.objects.filter(username=username).exists()
+
+    if doesExist:
+        return JsonResponse({'error': True, 'msg': 'user_already_exist'})
+
+    user = User.objects.create_user(username, password=password)
+    # user = authenticate(username=username, password=password)
+    auth_login(request, user)
+    return JsonResponse({'error': False, 'msg': 'signed'})
+```
 ## Plus
 
 L'assistant précédent de ce cours avait fait un retour il y a 2 ans. Je vous invite à le lire afin de voir se qui pourrait être pertinent pour votre projet. Attention tout de même à ne pas appliquer tout se qui est dit sans réfléchir, certaines remarques ne prennent pas en compte le fait que vous utilisiez peut être un package (comme le Django REST Framework, que certains d'entre vous utilisent). Ayez un regard critique sur tout se que je vous ai dit plus haut et sur tout se qui est dit dans le document suivant.

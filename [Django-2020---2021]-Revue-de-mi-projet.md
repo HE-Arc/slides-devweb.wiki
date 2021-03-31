@@ -36,6 +36,46 @@ Petit point, j'ai vu quelques groupes utilisés les permissions, je vous met ici
 
 Ne faîtes pas vos call axios dans vos fichiers .vue. Créez des actions dans vos stores. Cela permet de mieux séparer les logiques et permet d'éventuellement réutiliser des actions du store dans différentes views (DRY).
 
+### async/await et try/catch
+
+Beaucoup d'entre vous utilisez axios pour vos requêtes async. Essayez d'utiliser la technique du async/await qui rend le code bien plus lisible. Le code asynchrone est écrit comme si il était synchrone pour améliorer sa lisibilité. Exemple :
+
+Version à éviter
+```js
+login() {
+  axios.get('url')
+    .then(response => {
+      console.log(response);
+
+      axios.get('url2')
+        .then(response2 => {
+          console.log(response2);
+        })
+      .catch(error2 => {
+        console.log(error2);
+      })
+    })
+    .catch(error => {
+      console.log(error);
+    })
+},
+```
+
+Version à préférer
+```js
+async login() {
+  try {
+    const response = await axios.get('url');
+    console.log(response);
+
+    const response2 = await axios.get('url2');
+    console.log(response2);
+  } catch (error) {
+    console.log(error);
+  }
+},
+```
+
 ## Général
 
 ### .gitignore

@@ -151,6 +151,6 @@ def try_signup(request):
 L'assistant précédent de ce cours avait fait un retour il y a 2 ans. Je vous invite à le lire afin de voir se qui pourrait être pertinent pour votre projet. Attention tout de même à ne pas appliquer tout se qui est dit sans réfléchir, certaines remarques ne prennent pas en compte le fait que vous utilisiez peut être un package (comme le Django REST Framework, que certains d'entre vous utilisent). Ayez un regard critique sur tout se que je vous ai dit plus haut et sur tout se qui est dit dans le document suivant.
 [Django 2018 - 2019 | Feedback-Dom-projets-Django](https://github.com/HE-Arc/slides-devweb/wiki/Feedback-Dom-projets-Django)
 
-A+
-Alex
+A+  
+Alex  
 SpicyPaper

@@ -39,6 +39,5 @@ C'est un must have dans tout projet (web ou pas web), certains groupes ne l'ont 
 # snake_case convention Python et Django
 En python et Django, la convention est le snake_case si jamais. Pas du camel case. Respectez les conventions du langage que vous utilisez, n'appliquez pas simplement ce que vous connaissez déjà (Vous devez savoir vous adapter au projet, aux techno et à l'équipe)
 
-A+
-Alex
-SpicyPaper
+A+  
+Alex - SpicyPaper

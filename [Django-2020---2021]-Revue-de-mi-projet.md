@@ -152,5 +152,4 @@ L'assistant précédent de ce cours avait fait un retour il y a 2 ans. Je vous i
 [Django 2018 - 2019 | Feedback-Dom-projets-Django](https://github.com/HE-Arc/slides-devweb/wiki/Feedback-Dom-projets-Django)
 
 A+  
-Alex  
-SpicyPaper
+Alex - SpicyPaper

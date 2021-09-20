@@ -13,6 +13,7 @@ On trouve ici la liste des groupes de projets webdev. Les informations obligatoi
 Student1 name, Student2 name, Student3 name
 
 Idée : But du projet
+
 Court descriptif des objectifs en quelques lignes
 
 ### Présentations

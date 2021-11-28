@@ -12,3 +12,6 @@ Appliquer une convention pour votre code. Certains de vos codes sont compliqués
 
 # Migrations
 Ne jamais modifier une migration déjà poussée ! On l'a dit plusieurs pendant le cours et les workshop.
+Si vous avez besoin de modifier votre base de données, refaites une nouvelle migration à la place.
+C'est important de respecter cela, car cela peut avoir un impact considérable dans une application en prod p.ex.
+Autant prendre l'habitude directement.

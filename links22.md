@@ -1,0 +1,24 @@
+# Django
+* https://acuity.srvz-webapp.he-arc.ch/#/
+* https://arcaucou.srvz-webapp.he-arc.ch/
+* https://datarc.srvz-webapp.he-arc.ch/
+* https://eventspot.srvz-webapp.he-arc.ch/
+* https://fittracker.srvz-webapp.he-arc.ch/
+* https://helove.srvz-webapp.he-arc.ch/accounts/login/?next=/
+* https://historia.srvz-webapp.he-arc.ch/
+* https://motus.srvz-webapp.he-arc.ch/
+* https://uwu.srvz-webapp.he-arc.ch/
+* https://zbruhstream.srvz-webapp.he-arc.ch/
+
+# Laravel
+* https://crypitycrop.srvz-webapp.he-arc.ch/
+* https://arcwork.srvz-webapp.he-arc.ch/#/
+* https://ardz.srvz-webapp.he-arc.ch/
+* https://memories.srvz-webapp.he-arc.ch/
+* https://purrse.srvz-webapp.he-arc.ch/
+* https://sparty.srvz-webapp.he-arc.ch/
+* https://timelife.srvz-webapp.he-arc.ch/
+* https://sfm.srvz-webapp.he-arc.ch/
+* https://ordup.srvz-webapp.he-arc.ch/
+* https://smartcook.srvz-webapp.he-arc.ch/
+* https://timeshare.srvz-webapp.he-arc.ch/

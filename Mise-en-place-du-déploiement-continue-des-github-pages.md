@@ -6,7 +6,7 @@ Ce qui est maintenant en place :
 * Utilisation du Deploy key de GitHub
 
 ## Réalisation
-Une pair de clés a été généré en utilisant OpenSSH. La clé public est configuré dans le repository comme Deploy Key (autorise la machine qui à la clef privée de réaliser des opérations git). La clé privée est ajouté comme variable d'environnement dans Travis CI et est utilisé comme identité dans la pipeline (dans le stage `before_install` on utilise `ssh-add` pour ajouter la clé privé). Chaque opération est ensuite réalisé en SSH (d'où le besoin du `ssh://` dans l'uri lors du `git push`).
+Une pair de clés a été généré en utilisant OpenSSH. La clé public est configuré dans le repository comme Deploy Key. La clé privée est ajoutée comme variable d'environnement dans Travis CI et est utilisée comme identité dans la pipeline (dans le stage `before_install` on utilise `ssh-add` pour ajouter la clé privée). Chaque opération est ensuite réalisé en SSH (d'où le besoin du `ssh://` dans l'uri lors du `git push`).
 
 ***
 

@@ -1,5 +1,5 @@
 ## Contexte
-La méthode de déploiement continue des GitHub pages à du être mise à jour à cause de l'arrêt du support des manipulations git en s'authentifiant avec mot de passe et nom d'utilisateur (source: https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).
+La méthode de déploiement continue des GitHub pages à du être mise à jour à cause de l'arrêt du support des manipulations git avec authentification HTTPS (source: https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/).
 
 Ce qui est maintenant en place :
 * Authentification en SSH avec pair de clés RSA

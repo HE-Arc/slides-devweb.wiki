@@ -1,0 +1,72 @@
+# Prérequis
+
+1. Clés publiques des membres du projet ajoutées sur Github
+2. Container créé
+3. Mail d'info avec votre port, URL, etc...
+4. Au minium le projet par défaut de laravel fonctionnel.
+
+# Infos du container
+
+L'image est basée sur debian bullseye
+
+# Connexion ssh au container
+
+Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez ajouté sur github et sur le port communiqué par email.
+
+Vérifiez que votre clé ssh est ajoutées dans votre agent ssh local.
+
+```sh
+ssh laravel@157.26.64.211 -p <PORT>
+```
+
+# nginx
+
+Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/etc/nginx/sites-enabled/default`
+
+Configuration par défaut
+```nginx
+server {
+    listen 80;
+    index index.php index.html;
+    error_log  /var/log/nginx/error.log;
+    access_log /var/log/nginx/access.log;
+    root /var/www/public;
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass localhost:9000;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param PATH_INFO $fastcgi_path_info;
+    }
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+        gzip_static on;
+    }
+}
+```
+
+Placez votre projet dans /var/www si vous utilisez la configuration par défaut.
+Vous pouvez aussi modifier ce fichier pour faire pointer la configuration vers votre projet vers par par exemple `/home/laravel/MY_PROJECT/public`.
+
+Si vous souhaitez ajouter un frontend séparé. Vous pouvez modifier ce fichier en conséquence en ajoutant par exemple : 
+
+```nginx
+location /app {
+    root <WHEREMYFRONTENDIS>;
+    index index.html index.php;
+}
+```
+
+# Backups
+
+Les fichiers placés dans `/home/laravel/backup` seront sauvegardés en cas de suppression du container. Si vous faites des modifications sur la configuration nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+
+Il est également recommandé de placer votre projet dans ce dossier pour le sauvegarder.
+
+# Connexion à la base de données
+
+Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `host`, `username`, `password` et `port`.
+
+Vous devrez entrer ces données dans votre `.env` pour que laravel puisse se connecter à la base de données

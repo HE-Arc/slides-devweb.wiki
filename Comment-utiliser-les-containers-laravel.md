@@ -59,6 +59,8 @@ location /app {
 }
 ```
 
+Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo service nginx restart`
+
 # Backups
 
 Les fichiers placés dans `/home/laravel/backup` seront sauvegardés en cas de suppression du container. Si vous faites des modifications sur la configuration nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.

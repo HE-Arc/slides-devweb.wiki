@@ -70,3 +70,7 @@ Il est également recommandé de placer votre projet dans ce dossier pour le sau
 Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `host`, `username`, `password` et `port`.
 
 Vous devrez entrer ces données dans votre `.env` pour que laravel puisse se connecter à la base de données
+
+# Accès à l'application
+
+L'url de votre application est le suivant : `https://<PROJECT>.k8s.ing.he-arc.ch`

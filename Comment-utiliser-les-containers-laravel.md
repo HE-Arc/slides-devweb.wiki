@@ -13,13 +13,13 @@ L'image est basée sur debian bullseye **TODO : Mettre un lien ?**
 
 Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez ajouté sur github et sur le port communiqué par email.
 
-> Avant de vous connecter, vérifiez que votre clé ssh est ajoutées dans votre agent ssh local.
+> Avant de vous connecter, vérifiez que votre clé ssh est ajouté dans votre agent ssh local.
 
 ```sh
 ssh laravel@157.26.64.211 -p <PORT>
 ```
 
-# nginx
+# Nginx
 
 Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/etc/nginx/sites-enabled/default`
 

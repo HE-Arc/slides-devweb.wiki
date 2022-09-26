@@ -7,7 +7,7 @@
 
 # Infos du container
 
-L'image est basée sur debian bullseye
+L'image est basée sur debian bullseye **TODO : Mettre un lien ?**
 
 # Connexion ssh au container
 

@@ -13,7 +13,7 @@ L'image est basée sur debian bullseye **TODO : Mettre un lien ?**
 
 Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez ajouté sur github et sur le port communiqué par email.
 
-Vérifiez que votre clé ssh est ajoutées dans votre agent ssh local.
+> Avant de vous connecter, vérifiez que votre clé ssh est ajoutées dans votre agent ssh local.
 
 ```sh
 ssh laravel@157.26.64.211 -p <PORT>

@@ -47,8 +47,8 @@ server {
 }
 ```
 
-Placez votre projet dans /var/www si vous utilisez la configuration par défaut.
-Vous pouvez aussi modifier ce fichier pour faire pointer la configuration vers votre projet vers par par exemple `/home/laravel/MY_PROJECT/public`.
+Placez votre projet dans `/var/www` si vous utilisez la configuration par défaut.
+Vous pouvez aussi modifier ce fichier pour faire pointer la configuration vers votre projet, par exemple `/home/laravel/MY_PROJECT/public`.
 
 Si vous souhaitez ajouter un frontend séparé. Vous pouvez modifier ce fichier en conséquence en ajoutant par exemple : 
 

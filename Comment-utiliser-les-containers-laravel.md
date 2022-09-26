@@ -2,8 +2,8 @@
 
 1. Clés publiques des membres du projet ajoutées sur Github
 2. Container créé
-3. Mail d'info avec votre port, URL, etc...
-4. Au minium le projet par défaut de laravel fonctionnel.
+3. Mail d'information reçu contenant : votre port, URL, etc...
+4. Au minimum le projet par défaut de laravel fonctionnel
 
 # Infos du container
 

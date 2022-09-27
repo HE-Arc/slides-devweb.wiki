@@ -7,7 +7,10 @@
 
 # Infos du container
 
-L'image est basée sur debian bullseye **TODO : Mettre un lien ?**
+- Image Docker : de votre container est basée sur debian bullseye.
+- PHP : PHP 8.1
+- Node.js : v16.17
+- NPM : 8.15
 
 # Connexion ssh au container
 
@@ -23,7 +26,7 @@ ssh laravel@157.26.64.211 -p <PORT>
 
 Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/etc/nginx/sites-enabled/default`
 
-Configuration par défaut
+Configuration par défaut :
 ```nginx
 server {
     listen 80;
@@ -47,8 +50,9 @@ server {
 }
 ```
 
-Placez votre projet dans `/var/www` si vous utilisez la configuration par défaut.
-Vous pouvez aussi modifier ce fichier pour faire pointer la configuration vers votre projet, par exemple `/home/laravel/MY_PROJECT/public`.
+> La configuration par défaut pointe vers `/var/www`.
+
+Modifier ce fichier pour faire pointer la configuration vers le dossier public de votre projet, par exemple `/home/laravel/project/MY_PROJECT/public`.
 
 Si vous souhaitez ajouter un frontend séparé. Vous pouvez modifier ce fichier en conséquence en ajoutant par exemple : 
 
@@ -61,18 +65,18 @@ location /app {
 
 Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo service nginx restart`
 
-# Backups
+# Dossiers sauvegardés
 
-Les fichiers placés dans `/home/laravel/backup` seront sauvegardés en cas de suppression du container. Si vous faites des modifications sur la configuration nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+Les fichiers placés dans `/home/laravel/project` seront sauvegardés en cas de suppression du container. Si vous faites des modifications sur la configuration nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
 
-Il est également recommandé de placer votre projet dans ce dossier pour le sauvegarder.
+Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
 
 # Connexion à la base de données
 
-Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `host`, `username`, `password` et `port`.
+Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `mysql-host`, `mysql-database`, `mysql-username`, `mysql-password` et `mysql-port`.
 
-Vous devrez entrer ces données dans votre `.env` pour que laravel puisse se connecter à la base de données
+Vous devrez utiliser ces données dans votre `.env` pour que laravel puisse se connecter à la base de données
 
 # Accès à l'application
 
-L'url de votre application est le suivant : `https://<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`

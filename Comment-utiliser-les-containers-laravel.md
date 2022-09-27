@@ -7,7 +7,7 @@
 
 # Infos du container
 
-- Image Docker : de votre container est basée sur debian bullseye.
+- Image Docker : basée sur debian bullseye 11.5
 - PHP : PHP 8.1
 - Node.js : v16.17
 - NPM : 8.15

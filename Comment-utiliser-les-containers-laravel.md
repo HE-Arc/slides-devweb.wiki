@@ -20,7 +20,7 @@ Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez aj
 > Avant de vous connecter, vérifiez que votre clé ssh est ajouté dans votre agent ssh local.
 
 ```sh
-ssh laravel@157.26.64.211 -p <PORT>
+ssh -p<PORT> laravel@157.26.64.211 
 ```
 
 # Nginx

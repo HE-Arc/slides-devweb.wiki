@@ -53,7 +53,7 @@ server {
 
 > La configuration par défaut pointe vers `/var/www`.
 
-Modifier ce fichier pour faire pointer la configuration vers le dossier public de votre projet, par exemple `/home/laravel/project/MY_PROJECT/public`.
+Modifier (sudo) ce fichier pour faire pointer la configuration vers le dossier public de votre projet, par exemple `/home/laravel/project/MY_PROJECT/public`.
 
 Si vous souhaitez ajouter un frontend séparé. Vous pouvez modifier ce fichier en conséquence en ajoutant par exemple : 
 

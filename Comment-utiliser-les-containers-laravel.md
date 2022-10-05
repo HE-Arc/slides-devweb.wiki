@@ -74,7 +74,7 @@ Il est également recommandé de placer votre projet dans ce dossier pour le mai
 
 # Connexion à la base de données
 
-Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `mysql-host`, `mysql-database`, `mysql-username`, `mysql-password` et `mysql-port`.
+Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `mysql-host`, `mysql-database`, `mysql-username`, `mysql-password` et `mysql-port`. Ceux-ci sont uniquement accessibles en root (sudo su).
 
 Vous devrez utiliser ces données dans votre `.env` pour que laravel puisse se connecter à la base de données
 

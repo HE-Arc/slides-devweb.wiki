@@ -68,9 +68,13 @@ Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo
 
 # Dossiers sauvegardés
 
-Les fichiers placés dans `/home/laravel/project` seront sauvegardés en cas de suppression du container. Si vous faites des modifications sur la configuration nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
 
 Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
+
+Si vous avez besoin de restaurer la configuration Nginx, vous pouvez utiliser `mv` pour restaurer la configuration, p. ex. :  
+`mv /path/to/backuped/config /path/to/restored/config`  
+`mv /home/laravel/project/default /var/www/default`
 
 # Connexion à la base de données
 

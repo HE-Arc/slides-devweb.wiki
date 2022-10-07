@@ -72,9 +72,9 @@ Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous f
 
 Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
 
-Si vous avez besoin de restaurer la configuration Nginx, vous pouvez utiliser `mv` pour restaurer la configuration, p. ex. :  
-`mv /path/to/backuped/config /path/to/restored/config`  
-`mv /home/laravel/project/default /var/www/default`
+Si vous avez besoin de restaurer la configuration Nginx, vous pouvez utiliser `mv` pour restaurer la configuration.  
+- exemple template : `mv /path/to/backuped/config /path/to/restored/config`  
+- exemple concret : `mv /home/laravel/project/default /var/www/default`
 
 # Connexion à la base de données
 

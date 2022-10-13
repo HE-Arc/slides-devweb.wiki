@@ -104,6 +104,8 @@ Vous devrez utiliser ces données dans votre `.env` pour que laravel puisse se c
 
 L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
 
+---
+
 # Erreurs courantes
 
 ## Pas d'erreurs apparantes / page blanche

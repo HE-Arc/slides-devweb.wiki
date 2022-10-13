@@ -70,6 +70,10 @@ Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo
 
 Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
 
+⚠️⚠️⚠️⚠️
+
+En cas de modification / recréation du container, **seul le contenu de ce dossier sera restauré** veillez à garder tout document important dans ce dossier
+
 Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
 
 Si vous avez besoin de sauvegarder ou restaurer la configuration Nginx, vous pouvez utiliser `cp` comme expliqué ci-dessous :  
@@ -89,10 +93,6 @@ Si vous avez sauvegardé votre configuration, vous pouvez la restaurer avec
 ```sh
 sudo cp /home/laravel/projet/nginx-conf /etc/nginx/sites-enabled/default
 ```
-
-⚠️⚠️⚠️⚠️
-
-En cas de modification / recréation du container, **seul le contenu de ce dossier sera restauré** veillez à garder tout document important dans ce dossier
 
 # Connexion à la base de données
 

@@ -103,3 +103,48 @@ Vous devrez utiliser ces données dans votre `.env` pour que laravel puisse se c
 # Accès à l'application
 
 L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
+
+# Erreurs courantes
+
+## Pas d'erreurs apparantes / page blanche
+
+Mettre le paramètre `APP_DEBUG` du `.env` à `true` pour que Laravel vous renvoie davantage de détails sur les erreurs.
+
+> **IMPORTANT** : Une fois votre déploiement réussi, remettez ce paramètre à `false`.
+
+## Problèmes de droits avec laravel.log
+
+Laravel affiche une page blanche ou certaines fonctionnalités ne fonctionnent pas correctement.
+
+Cela est probablement du au fait que Laravel n'a pas les droits suffisant pour accéder à certains fichiers sur le serveur, vous pouvez vérifier les droits sur les dossiers dans votre projets. Voici ce que vous devriez faire si jamais les mauvais droits seraient appliqués aux dossiers :
+
+```bash
+# permet de modifier la propriété de tous les dossiers et fichiers du projet
+sudo chown laravel:www-data -R /home/laravel/projet/<my_project>
+
+# permet de modifier les permissions de tous les dossiers et fichiers du projet
+sudo chmod -R 770 /home/laravel/projet/<my_project>
+
+# permet de modifier les permissions de tous les dossiers et fichiers du dossier public
+sudo chmod -R 775 /home/laravel/projet/<my_project>/public
+```
+
+## Problèmes de mixed-content
+
+Le site fonctionne en local mais pas en prod / Le site a des erreurs de mixed-content / Seule la page d'accueil charge.
+
+Le problème vient du fait que le serveur utilise du HTTPS, et Laravel n'est pas configuré pour utiliser du HTTPS sur toutes les requêtes. Pour résoudre le problème il faut éditer le fichier app/Providers/AppServiceProvider.php, en particulier la méthode boot et ajoutez-y le code suivant:
+
+```bash
+if (env('APP_ENV') === 'production') {
+    URL::forceScheme('https');
+}
+```
+
+N'oubliez pas d'inclure en début de fichier.
+
+```bash
+use Illuminate\Support\Facades\URL;
+```
+
+Pour ceux qui souhaitent plus de détails, voir https://shouts.dev/force-laravel-to-use-https-connection#step2

@@ -66,6 +66,14 @@ location /app {
 
 Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo service nginx restart`
 
+# Dossiers sauvegardés
+
+Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+
+Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
+
+Si vous avez besoin de sauvegarder ou restaurer la configuration Nginx, vous pouvez utiliser `cp` comme expliqué ci-dessous :  
+
 ## Sauvegarde de la configuration
 
 Pour sauvegarder votre configuration nginx vous pouvez faire une copie dans le dossier backup
@@ -79,18 +87,8 @@ sudo cp /etc/nginx/sites-enabled/default /home/laravel/projet/nginx-conf
 Si vous avez sauvegardé votre configuration, vous pouvez la restaurer avec
 
 ```sh
-sudo /home/laravel/projet/nginx-conf cp /etc/nginx/sites-enabled/default
+sudo cp /home/laravel/projet/nginx-conf /etc/nginx/sites-enabled/default
 ```
-
-# Dossiers sauvegardés
-
-Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
-
-Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
-
-Si vous avez besoin de restaurer la configuration Nginx, vous pouvez utiliser `mv` pour restaurer la configuration.  
-- exemple template : `mv /path/to/backuped/config /path/to/restored/config`  
-- exemple concret : `mv /home/laravel/project/default /var/www/default`
 
 ⚠️⚠️⚠️⚠️
 

@@ -150,4 +150,5 @@ use Illuminate\Support\Facades\URL;
 ```
 
 Pour ceux qui souhaitent plus de détails, voir https://shouts.dev/force-laravel-to-use-https-connection#step2
+
 Ou voir ce wiki https://github.com/HE-Arc/Vapeur/wiki/Manuel-du-developpeur

@@ -23,6 +23,23 @@ Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez aj
 ssh -p<PORT> laravel@157.26.64.211 
 ```
 
+# Récupération de votre projet
+
+Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `/home/laravel/project/` et utilisez idéalement SSH avec une clée de déploiement.
+
+> Source pour générer et utiliser des clées de déploiement : https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
+
+## Problème de droits sur le dossier `project`
+
+Il est possible que vous ayez des problèmes de droits sur le dossier `project`, si tel est le cas, c'est probablement que ce dossier appartient à l'utilisateur `root`.
+
+Pour résoudre ce problème il suffit de changer les permissions sur ce dossier en utilisant :
+
+```
+# permet de modifier la propriété de tous les dossiers et fichiers du projet
+sudo chown laravel:www-data /home/laravel/project
+```
+
 # Nginx
 
 Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/etc/nginx/sites-enabled/default`

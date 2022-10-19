@@ -83,7 +83,7 @@ Si vous avez besoin de sauvegarder ou restaurer la configuration Nginx, vous pou
 Pour sauvegarder votre configuration nginx vous pouvez faire une copie dans le dossier backup
 
 ```sh
-sudo cp /etc/nginx/sites-enabled/default /home/laravel/projet/nginx-conf
+sudo cp /etc/nginx/sites-enabled/default /home/laravel/project/nginx-conf
 ```
 
 ## Restauration de la configuration
@@ -91,7 +91,7 @@ sudo cp /etc/nginx/sites-enabled/default /home/laravel/projet/nginx-conf
 Si vous avez sauvegardé votre configuration, vous pouvez la restaurer avec
 
 ```sh
-sudo cp /home/laravel/projet/nginx-conf /etc/nginx/sites-enabled/default
+sudo cp /home/laravel/project/nginx-conf /etc/nginx/sites-enabled/default
 ```
 
 # Connexion à la base de données

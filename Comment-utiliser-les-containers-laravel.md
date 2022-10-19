@@ -15,19 +15,19 @@
 
 # Connexion ssh au container
 
-Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez ajouté sur github et sur le port communiqué par email.
+Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez ajoutée sur github et sur le port communiqué par email.
 
-> Avant de vous connecter, vérifiez que votre clé ssh est ajouté dans votre agent ssh local.
+> Avant de vous connecter, vérifiez que votre clé ssh est ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> laravel@157.26.64.211 
+ssh -p<PORT> [laravel@157.26.64.211](mailto:laravel@157.26.64.211) 
 ```
 
 # Récupération de votre projet
 
-Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `/home/laravel/project/` et utilisez idéalement SSH avec une clée de déploiement.
+Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `/home/laravel/project/` et utilisez idéalement SSH avec une clé de déploiement.
 
-> Source pour générer et utiliser des clées de déploiement : https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
+> Source pour générer et utiliser des clés de déploiement : https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
 
 ## Problème de droits sur le dossier `project`
 
@@ -36,7 +36,7 @@ Il est possible que vous ayez des problèmes de droits sur le dossier `project`,
 Pour résoudre ce problème il suffit de changer les permissions sur ce dossier en utilisant :
 
 ```
-# permet de modifier la propriété de tous les dossiers et fichiers du projet
+# permet de modifier la propriété du dossier "project"
 sudo chown laravel:www-data /home/laravel/project
 ```
 
@@ -85,7 +85,7 @@ Si vous changez la configuration nginx, vous devrez redémarrer nginx avec `sudo
 
 # Dossiers sauvegardés
 
-Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx, veillez à garder l'ancienne et la nouvelle version dans ce dossier.
 
 ⚠️⚠️⚠️⚠️
 
@@ -125,7 +125,7 @@ L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.c
 
 # Erreurs courantes
 
-## Pas d'erreurs apparantes / page blanche
+## Pas d'erreurs apparentes / page blanches
 
 Mettre le paramètre `APP_DEBUG` du `.env` à `true` pour que Laravel vous renvoie davantage de détails sur les erreurs.
 
@@ -135,7 +135,7 @@ Mettre le paramètre `APP_DEBUG` du `.env` à `true` pour que Laravel vous renvo
 
 Laravel affiche une page blanche ou certaines fonctionnalités ne fonctionnent pas correctement.
 
-Cela est probablement du au fait que Laravel n'a pas les droits suffisant pour accéder à certains fichiers sur le serveur, vous pouvez vérifier les droits sur les dossiers dans votre projets. Voici ce que vous devriez faire si jamais les mauvais droits seraient appliqués aux dossiers :
+Cela est probablement dû au fait que Laravel n'a pas les droits suffisant pour accéder à certains fichiers sur le serveur, vous pouvez vérifier les droits sur les dossiers dans votre projet. Voici ce que vous devriez faire si jamais les mauvais droits seront appliqués aux dossiers :
 
 ```bash
 # permet de modifier la propriété de tous les dossiers et fichiers du projet
@@ -150,13 +150,13 @@ sudo chmod -R 775 /home/laravel/project/<my_project>/public
 
 ## Problèmes de mixed-content
 
-Le site fonctionne en local mais pas en prod / Le site a des erreurs de mixed-content / Seule la page d'accueil charge.
+Le site fonctionne en local, mais pas en prod / le site à des erreurs de mixed-content / seul la page d'accueil charge.
 
 Le problème vient du fait que le serveur utilise du HTTPS, et Laravel n'est pas configuré pour utiliser du HTTPS sur toutes les requêtes. Pour résoudre le problème il faut éditer le fichier app/Providers/AppServiceProvider.php, en particulier la méthode boot et ajoutez-y le code suivant:
 
 ```bash
 if (env('APP_ENV') === 'production') {
-    URL::forceScheme('https');
+    [URL::forceScheme('https'](https://github.com/HE-Arc/slides-devweb/wiki/Comment-utiliser-les-containers-laravel/:forceScheme('https'));
 }
 ```
 
@@ -170,6 +170,6 @@ Pour ceux qui souhaitent plus de détails, voir https://shouts.dev/force-laravel
 
 # Documentations d'étudiants
 
-Si vous avez écrit de la documentation à propos de votre déploiement, sur le wiki de votre projet ou ailleurs, vous pouvez indiquer le lien de cette dernière ci-dessous :
+Si vous avez écrit de la documentation à propos de votre déploiement, sur le wiki de votre projet ou ailleurs, vous pouvez indiquer le lien de cette dernière ci-dessous :
 
 - https://github.com/HE-Arc/Vapeur/wiki/Manuel-du-developpeur

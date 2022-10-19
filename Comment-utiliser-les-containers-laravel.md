@@ -153,6 +153,6 @@ Pour ceux qui souhaitent plus de détails, voir https://shouts.dev/force-laravel
 
 # Documentations d'étudiants
 
-Si vous avez écrit une documentation dans le wiki de votre projet ou ailleurs concernant le déploiement, vous pouvez indiquer le lien vers cette dernière ici :
+Si vous avez écrit de la documentation à propos de votre déploiement, sur le wiki de votre projet ou ailleurs, vous pouvez indiquer le lien de cette dernière ci-dessous :
 
 - https://github.com/HE-Arc/Vapeur/wiki/Manuel-du-developpeur

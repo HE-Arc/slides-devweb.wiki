@@ -122,13 +122,13 @@ Cela est probablement du au fait que Laravel n'a pas les droits suffisant pour a
 
 ```bash
 # permet de modifier la propriété de tous les dossiers et fichiers du projet
-sudo chown laravel:www-data -R /home/laravel/projet/<my_project>
+sudo chown laravel:www-data -R /home/laravel/project/<my_project>
 
 # permet de modifier les permissions de tous les dossiers et fichiers du projet
-sudo chmod -R 770 /home/laravel/projet/<my_project>
+sudo chmod -R 770 /home/laravel/project/<my_project>
 
 # permet de modifier les permissions de tous les dossiers et fichiers du dossier public
-sudo chmod -R 775 /home/laravel/projet/<my_project>/public
+sudo chmod -R 775 /home/laravel/project/<my_project>/public
 ```
 
 ## Problèmes de mixed-content

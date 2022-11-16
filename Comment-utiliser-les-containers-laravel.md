@@ -156,7 +156,7 @@ Le problème vient du fait que le serveur utilise du HTTPS, et Laravel n'est pas
 
 ```bash
 if (env('APP_ENV') === 'production') {
-    [URL::forceScheme('https'](https://github.com/HE-Arc/slides-devweb/wiki/Comment-utiliser-les-containers-laravel/:forceScheme('https'));
+    URL::forceScheme('https');
 }
 ```
 

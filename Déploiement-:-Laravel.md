@@ -20,7 +20,7 @@ Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez aj
 > Avant de vous connecter, vérifiez que votre clé ssh est ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> [laravel@157.26.64.211](mailto:laravel@157.26.64.211) 
+ssh -p<PORT> laravel@157.26.64.211
 ```
 
 # Récupération de votre projet

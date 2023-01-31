@@ -22,7 +22,7 @@ Connectez-vous en ssh sur le port communiqué par email et avec l'utilisateur `d
 > Avant de vous connecter, vérifiez que votre clé ssh soit ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> django@157.26.64.211
+ssh -p<PORT> django@157.26.64.210
 ```
 
 # Récupération de votre projet

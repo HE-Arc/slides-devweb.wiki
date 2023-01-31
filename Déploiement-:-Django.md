@@ -150,7 +150,7 @@ Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos 
 
 Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Django afin qu'elle puisse se connecter à la base de données.
 
-# Communication entre backend et frontend
+# Suite de la configuration et communication entre backend et frontend
 
 L'environnement de production/déploiement est très différent de celui de développement, ici je ne peux pas vous donner de marche à suivre étant donné que les configurations nécessaires dépendront de vos projets. Mais voici quelques pistes et éléments auxquels il faudra faire attention, à vous de compléter ces éléments en fonction de vos projets.
 

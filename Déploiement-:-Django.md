@@ -7,9 +7,11 @@
 
 # Infos du container
 
-- Image Docker : ???
+- Image Docker : Ubuntu 22.04.1 LTS
 - Nginx : 1.18.0
+- Gunicorn : 20.1.0
 - Python : 3.10.6
+- pip : 22.0.2
 - Node.js : 18.13.0
 - NPM : 8.15
 
@@ -75,16 +77,32 @@ server {
 }
 ```
 
-Modifier ce fichier pour faire pointer la configuration vers les bons dossiers de votre projet.  
-Ici vous avez une frontend et un backend, il faut donc avoir un configuration pour chaque partie. En principe et si vous avez des configurations de projets plutôt "standard" :
-- Django : la configuration devra pointer sur le dossier dans lequel le fichier `manage.py` se trouve
-- Vue.js : la configuration doit pointer sur le dossier dist généré à l'aide d'une commande npm
+Dans votre projet vous avez un frontend et un backend, il faut donc avoir une configuration pour chaque partie. Dans ce chapitre nous allons devoir l'adapter pour que le frontend puisse fonctionner, la configuration du backend est déjà correct pour Nginx.
 
-> Dans Vue.js, le dossier `dist` est généré à l'aide de la commande suivante : `npm run build`
+Vous devez donc ici adapter la configuration de Nginx afin de la faire pointer sur le dossier `dist`.
+
+Dans Vue.js, le dossier `dist` peut être généré en exécutant :  
+```
+npm install
+npm run build
+```
 
 Si vous changez la configuration Nginx, vous devrez redémarrer Nginx avec `sudo service nginx restart`.
 
-Pour pouvoir déployer une app Python (Django dans notre cas), nous avons besoin d'un serveur WSGI et d'un serveur web. Dans notre cas Gunicorn joue le rôle du serveur WSGI et Nginx le role du serveur web. Il faudra donc faire attention à également redémarrer le service Gunicorn quand nous toucherons à des éléments de sa configuration.
+# Gunicorn
+
+Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI).
+
+Dans notre cas Gunicorn joue le rôle du serveur WSGI et Nginx le role du serveur web. Il faudra donc faire attention à également redémarrer le service Gunicorn quand nous toucherons à des éléments de sa configuration.
+
+Vous devez donc ici adapter la configuration de Gunicorn afin de la faire pointer sur le dossier de votre projet Django qui contient le fichier `settings.py`.
+
+Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
+
+
+
+
+
 
 
 **TODOOOOOOOOOOOOOOOOO**

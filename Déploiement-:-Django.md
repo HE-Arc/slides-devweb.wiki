@@ -132,7 +132,9 @@ Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec
 
 > `sudo systemctl status gunicorn` peu vous aider à comprendre ce qu'il se passe en cas de problème
 
-> Si vous avez l'impression que le restart n'a pas d'effet, vous pouvez utiliser `sudo systemctl stop gunicorn` et vérifier que le processus a bien été supprimé avec `top`. Si ce n'est pas le cas, un petit `kill <PID>` et `sudo systemctl restart gunicorn` pourrait bien être utile ^^
+> Si vous avez l'impression que le restart n'a pas d'effet, vous pouvez utiliser `sudo systemctl stop gunicorn` et vérifier que le processus a bien été supprimé avec `top` puis le restart.
+
+> Et si le stop n'a pas eu d'effet non plus, alors un petit `kill <PID>` et `sudo systemctl restart gunicorn` pourrait bien être utile ^^
 
 ## Allowed hosts
 

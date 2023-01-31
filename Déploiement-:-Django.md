@@ -44,7 +44,18 @@ sudo chown django:www-data /home/django/project
 
 # Installation des dépendances
 
-Installer les dépendances des projets Django à l'aide de pipenv et Vue.js à l'aide de npm.
+Installer les dépendances des projets Django et Vue.js.
+
+## Vue.js
+Pour Vue.js il suffit d'utiliser la commande `npm install`.
+
+## Django
+Pour Django il y a plusieurs techniques, nous utiliserons celle qui consiste à créer un fichier `requirements.txt` et à utiliser ce fichier pour installer les dépendances.  
+Dans votre environement de dév, déplacez vous dans le dossier de votre projet Django et exécutez la commande `pipenv requirements > requirements.txt`. Cela aura pour effet de créer un fichier requirements.txt que vous pourrez utiliser sur le serveur (vous pouvez push sur git ce fichier).
+
+Sur le serveur de déploiement, dirigez vous à l'endroit ou se trouve le fichier requirements.txt et exécutez la commande `pip install -r requirements.txt`.
+
+> Vous pouvez également installer pipenv et utiliser pipenv sur le serveur à la place, mais je vous préviens la configuration n'est pas de tout repos ^^ Je vous recommande donc la technique expliqué au dessus. Vous avez le choix ;)
 
 # Nginx
 

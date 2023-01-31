@@ -138,11 +138,17 @@ Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec
 
 > `sudo systemctl status gunicorn` peut vous aider à comprendre se qu'il se passe en cas de problème
 
+## Allowed hosts
+
+Pour que votre serveur Django fonctionne en production, il faut au minimum modifier la variable `ALLOWED_HOSTS` dans le fichier `settings.py` et y mettre adresse de votre backend (ne pas mettre l'URL entière, juste l'adresse !) : `api-<PROJECT>.k8s.ing.he-arc.ch`
+
 ## Test
 
 A ce stade, votre backend devrait fonctionner.
 
 L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
+
+> Assurez-vous 
 
 # Connexion à la base de données
 

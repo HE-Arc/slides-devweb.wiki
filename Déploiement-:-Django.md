@@ -97,6 +97,8 @@ Si vous changez la configuration Nginx, vous devrez redémarrer Nginx avec `sudo
 
 Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jour l'alias de la configuration Nginx de `/static/` avec le chemin correspondant à votre projet.
 
+> Comprenez d'abord se que sont les static files et si vous en avez besoin avant de vous soucier de ce point.
+
 # Gunicorn
 
 Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI).

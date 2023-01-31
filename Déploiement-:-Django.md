@@ -100,6 +100,12 @@ Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jou
 
 > Comprenez d'abord se que sont les static files et si vous en avez besoin avant de vous soucier de ce point.
 
+## Test du frontend
+
+A ce stade, votre frontend devrait fonctionner.
+
+L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
+
 # Gunicorn
 
 Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI).
@@ -138,7 +144,8 @@ Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Dja
 
 # Accès à l'application
 
-L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
 ---
 

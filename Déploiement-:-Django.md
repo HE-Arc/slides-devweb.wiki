@@ -61,7 +61,7 @@ server {
     server_name _;
 
     location / {
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://127.0.0.1:8000/;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
@@ -93,12 +93,6 @@ Vous devez donc ici adapter la configuration de Nginx afin de la faire pointer s
 Le dossier `dist` peut être généré en exécutant `npm run build`.
 
 Si vous changez la configuration Nginx, vous devrez redémarrer Nginx avec `sudo service nginx restart`.
-
-## Fichiers static
-
-Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jour l'alias de la configuration Nginx de `/static/` avec le chemin correspondant à votre projet.
-
-> Comprenez d'abord se que sont les static files et si vous en avez besoin avant de vous soucier de ce point.
 
 ## Test
 
@@ -136,7 +130,7 @@ Vous devez donc ici adapter la configuration de Gunicorn de la manière suivante
 
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
 
-> `sudo systemctl status gunicorn` peut vous aider à comprendre se qu'il se passe en cas de problème
+> `sudo systemctl status gunicorn` peu vous aider à comprendre ce qu'il se passe en cas de problème
 
 ## Allowed hosts
 
@@ -148,11 +142,9 @@ A ce stade, votre backend devrait fonctionner.
 
 L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
-> Assurez-vous 
-
 # Connexion à la base de données
 
-Vous ne devez pas utiliser une base de données SQLite, mais bien une base de données PostgreSQL fourni.
+Vous ne devez pas utiliser une base de données SQLite, mais bien une base de données PostgreSQL fournie.
 
 Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `postgres-host`, `postgres-database`, `postgres-user`, `postgres-password` et `postgres-port`. Ceux-ci sont uniquement accessibles en root (sudo su).
 
@@ -160,11 +152,17 @@ Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Dja
 
 # Communication entre backend et frontend
 
-L'environnement de production/déploiement est très différent de celui de développement, ici je ne peux pas vous donner de marche à suivre étant donné que les configurations nécessaires dépendront de vos projets. Mais voici quelques pistes et éléments aux quels il faudra faire attention, à vous de compléter ces éléments en fonction de vos projets.
+L'environnement de production/déploiement est très différent de celui de développement, ici je ne peux pas vous donner de marche à suivre étant donné que les configurations nécessaires dépendront de vos projets. Mais voici quelques pistes et éléments auxquels il faudra faire attention, à vous de compléter ces éléments en fonction de vos projets.
 
-Vous allez devoir adapter passablement de choses supplémentaires pour que votre application fonctionne en production, comme toutes les URLs qui font références à votre backend et votre frontend. Et vous devrez également faire attention à respecter les règles et les contraintes de déploiement des différents framework.
+Vous allez devoir adapter passablement de choses supplémentaires pour que votre application fonctionne en production, comme toutes les URLs qui font référence à votre backend et votre frontend. Et vous devrez également faire attention à respecter les règles et les contraintes de déploiement des différents framework.
 
-Afin d'éviter de devoir modifier les URLs partout dans votre projet à chaque déploiement, une bonne pratique est d'utiliser des fichiers `.env` autant en frontend qu'en backend. Ces fichiers ont l'avantages de pouvoir être configurés une seule fois (attention, il ne faut jamais push de fichier .env).
+Afin d'éviter de devoir modifier les URLs partout dans votre projet à chaque déploiement, une bonne pratique est d'utiliser des fichiers `.env` autant en frontend qu'en backend. Ces fichiers ont l'avantage de pouvoir être configurés une seule fois (attention, il ne faut jamais push de fichier .env).
+
+## Fichiers static
+
+Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jour l'alias de la configuration Nginx de `/static/` avec le chemin correspondant à votre projet.
+
+> Comprenez d'abord se que sont les static files et si vous en avez besoin, avant de vous soucier de ce point.
 
 # Test final
 

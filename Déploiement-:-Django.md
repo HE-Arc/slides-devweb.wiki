@@ -129,6 +129,8 @@ Le redémarrage du container survient environ une fois chaque mois, pour diverse
 
 # Connexion à la base de données
 
+Vous ne devez pas utiliser une base de données SQLite, mais bien une base de données PostgreSQL fourni.
+
 Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `postgres-host`, `postgres-database`, `postgres-user`, `postgres-password` et `postgres-port`. Ceux-ci sont uniquement accessibles en root (sudo su).
 
 Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Django afin qu'elle puisse se connecter à la base de données.

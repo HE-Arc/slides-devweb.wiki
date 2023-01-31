@@ -100,7 +100,7 @@ Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jou
 
 > Comprenez d'abord se que sont les static files et si vous en avez besoin avant de vous soucier de ce point.
 
-## Test du frontend
+## Test
 
 A ce stade, votre frontend devrait fonctionner.
 
@@ -116,23 +116,11 @@ Vous devez donc ici adapter la configuration de Gunicorn afin de la faire pointe
 
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
 
-# Dossiers sauvegardés
+## Test
 
-Les fichiers placés dans `/home/django/project` seront sauvegardés.
+A ce stade, votre backend devrait fonctionner.
 
-⚠️⚠️⚠️⚠️
-
-En cas de modification / recréation du container, **seul le contenu de ce dossier sera restauré** veillez à garder tout document important dans ce dossier
-
-Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
-
-La configuration Nginx est sauvegardée automatiquement et restaurée automatiquement si vous utilisez le fichier `/home/django/project/nginx.conf`.
-
-# Automatisation
-
-Nous avons placé un fichier `custom-start.sh` dans votre dossier `project`. Ce fichier est un script bash qui est exécuté à chaque fois que votre container est redémarré (en cas de redémarrage ou de crash p. ex.).
-
-Le redémarrage du container survient environ une fois chaque mois, pour diverses raisons (mises à jour, etc.). Vous pouvez donc utiliser ce fichier afin d'automatiser certaines étapes de votre déploiement sur votre container, cela vous évitera de devoir refaire les étapes à chaque fois et idéalement garantir l'accessibilité de votre site web à tout moment, vous faire gagner du temps à terme et éviter les mauvaises surprises.
+L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
 # Connexion à la base de données
 
@@ -142,7 +130,17 @@ Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos 
 
 Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Django afin qu'elle puisse se connecter à la base de données.
 
-# Accès à l'application
+# Communication entre backend et frontend
+
+L'environnement de production/déploiement est très différent de celui de développement, ici je ne peux pas vous donner de marche à suivre étant donné que les configurations nécessaires dépendront de vos projets. Mais voici quelques pistes et éléments aux quels il faudra faire attention, à vous de compléter ces éléments en fonction de vos projets.
+
+Vous allez devoir adapter passablement de choses supplémentaires pour que votre application fonctionne en production, comme toutes les URLs qui font références à votre backend et votre frontend. Et vous devrez également faire attention à respecter les règles et les contraintes de déploiement des différents framework.
+
+Afin d'éviter de devoir modifier les URLs partout dans votre projet à chaque déploiement, une bonne pratique est d'utiliser des fichiers `.env` autant en frontend qu'en backend. Ces fichiers ont l'avantages de pouvoir être configurés une seule fois (attention, il ne faut jamais push de fichier .env).
+
+# Test final
+
+A ce stade tout devrait fonctionner correctement.
 
 L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
 L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`

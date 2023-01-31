@@ -75,6 +75,10 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
+
+    location /static/ {
+        alias /home/django/project/backend/static/;
+    }
 }
 
 # Vuejs
@@ -100,6 +104,10 @@ Le dossier `dist` peut être généré en exécutant `npm run build`.
 
 Si vous changez la configuration Nginx, vous devrez redémarrer Nginx avec `sudo service nginx restart`.
 
+## Fichiers static
+
+Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jour l'alias de la configuration Nginx de `/static/` avec le chemin correspondant à votre projet.
+
 # Gunicorn
 
 Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI).
@@ -112,7 +120,7 @@ Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec
 
 # Dossiers sauvegardés
 
-Les fichiers placés dans `/home/laravel/project` seront sauvegardés.
+Les fichiers placés dans `/home/django/project` seront sauvegardés.
 
 ⚠️⚠️⚠️⚠️
 

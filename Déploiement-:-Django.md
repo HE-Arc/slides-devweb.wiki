@@ -132,6 +132,8 @@ Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec
 
 > `sudo systemctl status gunicorn` peu vous aider à comprendre ce qu'il se passe en cas de problème
 
+> Si vous avez l'impression que le restart n'a pas d'effet, vous pouvez utiliser `sudo systemctl stop gunicorn` et vérifier que le processus a bien été supprimé avec `top`. Si ce n'est pas le cas, un petit `kill <PID>` et `sudo systemctl restart gunicorn` pourrait bien être utile ^^
+
 ## Allowed hosts
 
 Pour que votre serveur Django fonctionne en production, il faut au minimum modifier la variable `ALLOWED_HOSTS` dans le fichier `settings.py` et y mettre adresse de votre backend (ne pas mettre l'URL entière, juste l'adresse !) : `api-<PROJECT>.k8s.ing.he-arc.ch`

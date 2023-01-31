@@ -49,7 +49,7 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 
 # Nginx
 
-Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/home/django/project/nginx.conf`.
+Nginx est utilisé comme serveur web sur le container. La configuration que vous devez modifier se trouve dans `/home/django/project/nginx.conf`.
 
 > La config de Nginx se trouve en réalité dans `/etc/nginx/sites-enabled/default`, nous avons modifié légèrement le serveur afin d'en créer un lien symbolique pour vous faciliter la tâche et éviter des problèmes de sauvegarde en cas de soucis avec le serveur.
 
@@ -108,13 +108,35 @@ L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing
 
 # Gunicorn
 
-Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI).
+Gunicorn est utilisé comme serveur WSGI sur le container. La configuration que vous devez modifier se trouve dans `/home/django/project/gunicorn.conf`.
 
-Dans notre cas Gunicorn joue le rôle du serveur WSGI et Nginx le rôle du serveur web. Il faudra donc faire attention à également redémarrer le service Gunicorn quand nous toucherons à des éléments de sa configuration.
+> La config de Nginx se trouve en réalité dans `/etc/systemd/system/gunicorn.service`, nous avons modifié légèrement le serveur afin d'en créer un lien symbolique pour vous faciliter la tâche et éviter des problèmes de sauvegarde en cas de soucis avec le serveur.
 
-Vous devez donc ici adapter la configuration de Gunicorn afin de la faire pointer sur le dossier de votre projet Django qui contient le fichier `settings.py`.
+Configuration par défaut :
+```gunicorn
+[Unit]
+Description=GUnicorn wsgi service
+
+[Service]
+User=django
+Group=www-data
+WorkingDirectory=/home/django/.project-default/backend
+ExecStart=/bin/sh -c "/usr/local/bin/gunicorn -w 3 project.wsgi"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI). Dans notre cas Gunicorn joue le rôle du serveur WSGI et Nginx le rôle du serveur web.
+
+Vous devez donc ici adapter la configuration de Gunicorn de la manière suivante :
+- Modifier `WorkingDirectory` en faisant pointer le chemin sur le dossier de votre projet Django qui contient le fichier `manage.py`
+- Modifier `ExecStart` en remplaçant `project` du dossier contenant le fichier `settings.py`
 
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
+
+> `sudo systemctl status gunicorn` peut vous aider à comprendre se qu'il se passe en cas de problème
 
 ## Test
 

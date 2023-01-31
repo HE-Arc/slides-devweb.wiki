@@ -39,10 +39,11 @@ Installer les dépendances des projets Django et Vue.js.
 Pour Vue.js il suffit d'utiliser la commande `npm install`.
 
 ## Django
-Pour Django il y a plusieurs techniques, nous utiliserons celle qui consiste à créer un fichier `requirements.txt` et à utiliser ce fichier pour installer les dépendances.  
-Dans votre environnement de dév, déplacez-vous dans le dossier de votre projet Django et exécutez la commande `pipenv requirements > requirements.txt`. Cela aura pour effet de créer un fichier requirements.txt que vous pourrez utiliser sur le serveur (vous pouvez push sur git ce fichier).
+Pour Django il y a plusieurs techniques, nous utiliserons celle qui consiste à créer un fichier `requirements.txt` et à utiliser ce fichier pour installer les dépendances.
 
-Sur le serveur de déploiement, dirigez-vous à l'endroit où se trouve le fichier requirements.txt et exécutez la commande `pip install -r requirements.txt`.
+Dans votre environnement de dév, déplacez-vous dans le dossier de votre projet Django et exécutez la commande `pipenv requirements > requirements.txt`. Cela aura pour effet de créer un fichier requirements.txt que vous pourrez utiliser sur le serveur de production. Vous pouvez push ce fichier sur git et le mettre à jour avant de déployer.
+
+Dirigez-vous sur le serveur de production et récupérez les modifications afin d'obtenir le fichier requirements.txt. Rendez-vous ensuite à l'endroit où se trouve ce fichier et exécutez la commande `pip install -r requirements.txt`.
 
 > Vous pouvez également installer pipenv et utiliser pipenv sur le serveur à la place, mais je vous préviens la configuration n'est pas de tout repos ^^ Je vous recommande donc la technique expliquée au-dessus. Vous avez le choix ;)
 

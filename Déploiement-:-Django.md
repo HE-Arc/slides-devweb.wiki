@@ -61,13 +61,13 @@ server {
     server_name _;
 
     location / {
-        proxy_pass http://127.0.0.1:8000/;
+        proxy_pass http://127.0.0.1:8000;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 
     location /static/ {
-        alias /home/django/project/backend/static/;
+        alias /home/django/.project-default/backend/static/;
     }
 }
 
@@ -75,7 +75,7 @@ server {
 server {
     listen 81;
     server_name  _;
-    root   /home/django/project/frontend/dist;
+    root   /home/django/.project-default/frontend/dist;
     location / {
         index  index.html;
         try_files $uri $uri/ index.html /index.html;

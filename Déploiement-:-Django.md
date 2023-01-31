@@ -42,12 +42,17 @@ Pour résoudre ce problème il suffit de changer les permissions sur ce dossier 
 sudo chown django:www-data /home/django/project
 ```
 
+# Installation des dépendances
+
+Installer les dépendances des projets Django à l'aide de pipenv et Vue.js à l'aide de npm.
+
 # Nginx
 
-Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/etc/nginx/sites-enabled/default`
+Nginx est utilisé comme serveur web sur le container. La configuration se trouve dans `/home/django/project/nginx.conf`.
+
+> La vrai config de Nginx se trouve en réalité dans `/etc/nginx/sites-enabled/default`, nous avons modifié légèrement le serveur afin d'en créer un lien symbolique pour vous facilité la tâche et éviter des problèmes de sauvegarde en cas de problèmes avec le serveur.
 
 Configuration par défaut :
-**TODO** Mettre à jour la config
 ```nginx
 # Django
 server {
@@ -79,13 +84,8 @@ server {
 
 Dans votre projet vous avez un frontend et un backend, il faut donc avoir une configuration pour chaque partie. Dans ce chapitre nous allons devoir l'adapter pour que le frontend puisse fonctionner, la configuration du backend est déjà correct pour Nginx.
 
-Vous devez donc ici adapter la configuration de Nginx afin de la faire pointer sur le dossier `dist`.
-
-Dans Vue.js, le dossier `dist` peut être généré en exécutant :  
-```
-npm install
-npm run build
-```
+Vous devez donc ici adapter la configuration de Nginx afin de la faire pointer sur le dossier `dist`.  
+Le dossier `dist` peut être généré en exécutant `npm run build`.
 
 Si vous changez la configuration Nginx, vous devrez redémarrer Nginx avec `sudo service nginx restart`.
 
@@ -99,17 +99,9 @@ Vous devez donc ici adapter la configuration de Gunicorn afin de la faire pointe
 
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
 
-
-
-
-
-
-
-**TODOOOOOOOOOOOOOOOOO**
-
 # Dossiers sauvegardés
 
-Les fichiers placés dans `/home/laravel/project` seront sauvegardés. Si vous faites des modifications sur la configuration Nginx, veillez à garder l'ancienne et la nouvelle version dans ce dossier.
+Les fichiers placés dans `/home/laravel/project` seront sauvegardés.
 
 ⚠️⚠️⚠️⚠️
 
@@ -117,23 +109,13 @@ En cas de modification / recréation du container, **seul le contenu de ce dossi
 
 Il est également recommandé de placer votre projet dans ce dossier pour le maintenir sauvegardé.
 
-Si vous avez besoin de sauvegarder ou restaurer la configuration Nginx, vous pouvez utiliser `cp` comme expliqué ci-dessous :  
+La configuration Nginx est sauvegardé automatiquement et restauré automatiquement si vous utilisez le fichier `/home/django/project/nginx.conf`.
 
-## Sauvegarde de la configuration
+# Automatisation
 
-Pour sauvegarder votre configuration nginx vous pouvez faire une copie dans le dossier backup
+Nous avons placé un fichier `custom-start.sh` dans votre dossier `project`. Ce fichier est un script bash qui est exécuté à chaque fois que votre container est redémarré (en cas de redémarrage ou de crash p.ex.).
 
-```sh
-sudo cp /etc/nginx/sites-enabled/default /home/laravel/project/nginx-conf
-```
-
-## Restauration de la configuration
-
-Si vous avez sauvegardé votre configuration, vous pouvez la restaurer avec
-
-```sh
-sudo cp /home/laravel/project/nginx-conf /etc/nginx/sites-enabled/default
-```
+Le redémarrage du container survient environ une fois chaque mois, pour diverses raisons (mises à jour, etc.). Vous pouvez donc utiliser ce fichier afin d'automatiser certaines étapes de votre déploiement sur votre container, cela vous évitera de devoir refaire les étapes à chaque fois et idéalement garantir l'accessibilité de votre site web à tout moment, vous faire gagner du temps à terme et éviter les mauvaises surprises.
 
 # Connexion à la base de données
 
@@ -149,51 +131,16 @@ L'url de votre application est la suivante : `https://<PROJECT>.k8s.ing.he-arc.c
 
 # Erreurs courantes
 
+Afin d'avoir plus de détails sur l'état de votre déploiement vous pouvez exécuter la commande `python3 manage.py check --deploy`.
+
 ## Pas d'erreurs apparentes / page blanches
 
-Mettre le paramètre `APP_DEBUG` du `.env` à `true` pour que Laravel vous renvoie davantage de détails sur les erreurs.
+Mettre le paramètre `DEBUG` dans le fichier `settings.py` à `True` pour que Django vous renvoie davantage de détails sur les erreurs.
 
-> **IMPORTANT** : Une fois votre déploiement réussi, remettez ce paramètre à `false`.
-
-## Problèmes de droits avec laravel.log
-
-Laravel affiche une page blanche ou certaines fonctionnalités ne fonctionnent pas correctement.
-
-Cela est probablement dû au fait que Laravel n'a pas les droits suffisant pour accéder à certains fichiers sur le serveur, vous pouvez vérifier les droits sur les dossiers dans votre projet. Voici ce que vous devriez faire si jamais les mauvais droits seront appliqués aux dossiers :
-
-```bash
-# permet de modifier la propriété de tous les dossiers et fichiers du projet
-sudo chown laravel:www-data -R /home/laravel/project/<my_project>
-
-# permet de modifier les permissions de tous les dossiers et fichiers du projet
-sudo chmod -R 770 /home/laravel/project/<my_project>
-
-# permet de modifier les permissions de tous les dossiers et fichiers du dossier public
-sudo chmod -R 775 /home/laravel/project/<my_project>/public
-```
-
-## Problèmes de mixed-content
-
-Le site fonctionne en local, mais pas en prod / le site à des erreurs de mixed-content / seul la page d'accueil charge.
-
-Le problème vient du fait que le serveur utilise du HTTPS, et Laravel n'est pas configuré pour utiliser du HTTPS sur toutes les requêtes. Pour résoudre le problème il faut éditer le fichier app/Providers/AppServiceProvider.php, en particulier la méthode boot et ajoutez-y le code suivant:
-
-```bash
-if (env('APP_ENV') === 'production') {
-    URL::forceScheme('https');
-}
-```
-
-N'oubliez pas d'inclure en début de fichier.
-
-```bash
-use Illuminate\Support\Facades\URL;
-```
-
-Pour ceux qui souhaitent plus de détails, voir https://shouts.dev/force-laravel-to-use-https-connection#step2
+> **IMPORTANT** : Une fois votre déploiement réussi, remettez ce paramètre à `False`.
 
 # Documentations d'étudiants
 
 Si vous avez écrit de la documentation à propos de votre déploiement, sur le wiki de votre projet ou ailleurs, vous pouvez indiquer le lien de cette dernière ci-dessous :
 
-- https://github.com/HE-Arc/Vapeur/wiki/Manuel-du-developpeur
+- ...

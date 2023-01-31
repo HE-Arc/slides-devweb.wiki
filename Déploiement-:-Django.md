@@ -22,7 +22,7 @@ Connectez-vous en ssh sur le port communiqué par email et avec l'utilisateur `d
 > Avant de vous connecter, vérifiez que votre clé ssh soit ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> laravel@157.26.64.211
+ssh -p<PORT> django@157.26.64.211
 ```
 
 # Récupération de votre projet
@@ -138,9 +138,9 @@ Le redémarrage du container survient environ une fois chaque mois, pour diverse
 
 # Connexion à la base de données
 
-Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `mysql-host`, `mysql-database`, `mysql-username`, `mysql-password` et `mysql-port`. Ceux-ci sont uniquement accessibles en root (sudo su).
+Dans le dossier `/root/config-mount` et `/root/secret-mount` vous trouverez vos identifiants de connexion à la base de données. Notamment `postgres-host`, `postgres-database`, `postgres-user`, `postgres-password` et `postgres-port`. Ceux-ci sont uniquement accessibles en root (sudo su).
 
-Vous devrez utiliser ces données dans votre `.env` pour que laravel puisse se connecter à la base de données
+Vous devrez utiliser ces données dans le fichier `settings.py` de votre app Django afin qu'elle puisse se connecter à la base de données.
 
 # Accès à l'application
 

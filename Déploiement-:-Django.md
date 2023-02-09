@@ -2,7 +2,7 @@
 
 1. Clés publiques des membres du projet ajoutées sur Github
 2. Container créé
-3. Mail d'information reçu contenant : votre port, URL, etc...
+3. Mail d'information reçu contenant : votre port, URL, etc.
 4. Au minimum le projet par défaut de Django et de Vue.js fonctionnels
 
 # Infos du container
@@ -22,8 +22,32 @@ Connectez-vous en ssh sur le port communiqué par email et avec l'utilisateur `d
 > Avant de vous connecter, vérifiez que votre clé ssh soit ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> django@157.26.64.210
+ssh -p<PORT> [django@157.26.64.210](mailto:django@157.26.64.210)
 ```
+
+# Particularité de vos containers
+
+## Dossier sauvegardé
+
+Tout se qui se trouve dans le dossier `/home/django/project/` seront sauvegardés. Nous avons donc mis en place des liens symboliques entre plusieurs fichiers de configuration placés à divers endroits sur votre container. Vous pourrez travailler uniquement dans le dossier project, afin de permettre d'éviter tout problème avec vos configurations en cas de redémarrage de votre container, plus de détails vous seront donnés dans la suite de cette documentation.
+
+En cas de modification / recréation du container, seul le contenu de ce dossier "project" sera restauré veillez à garder les éléments importants dans ce dossier.
+
+## Automatisation
+
+En cas de redémarrage de votre container, tout est supprimé et remis à zéro, sauf votre dosser "project".
+
+Dans certains cas vous pourriez avoir besoin d'installer des bibliothèques, avoir besoin de mettre en place un CICD, avoir besoin de démarrer certaines commandes pour automatiser une partie ou tout votre déploiement, etc.
+
+Afin de vous permettre de mettre ces choses en place, sans les perdre en cas de redémarrage et remise à zéro de votre container, nous vous avons mis en place un fichier nommé `custom-start.sh` placé dans le dossier sauvegardé "project". Ce fichier est un script qui est exécuté automatiquement à chaque redémarrage de votre container. 
+
+Exemple 1: si vous souhaitez installer automatiquement les dépendances de votre projet Django, vous pourriez imaginer de le faire via ce script.
+
+Exemple 2 : si vous souhaitez mettre en place un CICD, vous pourriez scripter les étapes de configuration afin de les automatiser.
+
+Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash ou redémarrage incontrôlé ou contrôlé de votre container, vous serez responsable de réaliser à nouveau toutes les étapes de configuration que vous avez réalisées la première fois.
+
+Il existe également un fichier nommé `custom-start.log` qui stocke toutes les erreurs provoquées par votre script en cas de problème au démarrage du container. Cela vous sera utile en cas de redémarrage pour savoir si votre script à eu des soucis et lesquels, pas besoin donc de toucher à ce fichier, il est géré par le container lui-même.
 
 # Récupération de votre projet
 
@@ -36,7 +60,7 @@ Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `
 Installer les dépendances des projets Django et Vue.js.
 
 ## Vue.js
-Pour Vue.js il suffit d'utiliser la commande `npm install`.
+Pour Vue.js il suffit d'utiliser la commande `npm installée`.
 
 ## Django
 Pour Django il y a plusieurs techniques, nous utiliserons celle qui consiste à créer un fichier `requirements.txt` et à utiliser ce fichier pour installer les dépendances.

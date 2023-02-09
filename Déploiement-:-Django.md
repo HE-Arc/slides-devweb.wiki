@@ -25,7 +25,7 @@ Connectez-vous en ssh sur le port communiqué par email et avec l'utilisateur `d
 ssh -p<PORT> [django@157.26.64.210](mailto:django@157.26.64.210)
 ```
 
-# Particularité de vos containers
+# Particularités de vos containers
 
 ## Dossier sauvegardé
 

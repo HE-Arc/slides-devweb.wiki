@@ -22,7 +22,7 @@ Connectez-vous en ssh sur le port communiqué par email et avec l'utilisateur `d
 > Avant de vous connecter, vérifiez que votre clé ssh soit ajoutée dans votre agent ssh local.
 
 ```sh
-ssh -p<PORT> [django@157.26.64.210](mailto:django@157.26.64.210)
+ssh django@157.26.64.210 -p<PORT>
 ```
 
 # Particularités de vos containers
@@ -35,7 +35,7 @@ En cas de modification / recréation du container, seul le contenu de ce dossier
 
 ## Automatisation
 
-En cas de redémarrage de votre container, tout est supprimé et remis à zéro, sauf votre dosser "project".
+En cas de redémarrage de votre container, tout est supprimé et remis à zéro, sauf votre dossier "project".
 
 Dans certains cas vous pourriez avoir besoin d'installer des bibliothèques, avoir besoin de mettre en place un CICD, avoir besoin de démarrer certaines commandes pour automatiser une partie ou tout votre déploiement, etc.
 
@@ -47,7 +47,26 @@ Exemple 2 : si vous souhaitez mettre en place un CICD, vous pourriez scripter le
 
 Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash ou redémarrage incontrôlé ou contrôlé de votre container, vous serez responsable de réaliser à nouveau toutes les étapes de configuration que vous avez réalisées la première fois.
 
+### Tests
+
+Afin de tester si votre script de redémarrage fonctionne correctement il faut faire redémarrer votre container, afin d'éviter que vous deviez venir nous demander de le faire toutes les 5min, vous pouvez simplement effectuer les étapes suivantes :
+1. Récupérer le PID du service `tail` en exécutant la commande `top` par exemple
+2. Exécuter la commande `sudo tail <PID>`, où <PID> peut être remplacé par le PID du service tail
+
+Suite à cette commande, le container va "crash". Notre système Kubernetes prendra ensuite le relais en détectant automatiquement le "crash" et redémarrera votre container. Ce processus ne devrait pas prendre plus de quelques secondes, soyez un petit peu patient ;) Si vous n'avez toujours pas accès à votre container après 5min environ, c'est qu'il y a un autre problème, n'hésitez pas à nous contacter.
+
+### Logs
+
 Il existe également un fichier nommé `custom-start.log` qui stocke toutes les erreurs provoquées par votre script en cas de problème au démarrage du container. Cela vous sera utile en cas de redémarrage pour savoir si votre script à eu des soucis et lesquels, pas besoin donc de toucher à ce fichier, il est géré par le container lui-même.
+
+### **--> INFORMATION IMPORTANTE <--**
+
+Actuellement nous avons un problème lors des redémarrages des containers, le service `gunicorn` ne redémarre pas. En attendant de trouver une solution pérenne, nous vous demandons d'ajouter la chose suivante en première ligne de votre script `custom-start.sh` :  
+`sudo systemctl restart gunicorn`
+
+Vous pouvez à la suite de cette ligne écrire vos commandes sans problèmes.
+
+Ceci aura pour effet de redémarrer le service gunicorn automatiquement, plus d'information pour récupérer le statut, stopper le service, le redémarrer, etc. plus bas dans la documentation.
 
 # Récupération de votre projet
 

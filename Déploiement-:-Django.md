@@ -51,7 +51,7 @@ Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash 
 
 Afin de tester si votre script de redémarrage fonctionne correctement il faut faire redémarrer votre container, afin d'éviter que vous deviez venir nous demander de le faire toutes les 5min, vous pouvez simplement effectuer les étapes suivantes :
 1. Récupérer le PID du service `tail` en exécutant la commande `top` par exemple
-2. Exécuter la commande `sudo tail <PID>`, où <PID> peut être remplacé par le PID du service tail
+2. Exécuter la commande `sudo kill <PID>`, où <PID> peut être remplacé par le PID du service tail
 
 Suite à cette commande, le container va "crash". Notre système Kubernetes prendra ensuite le relais en détectant automatiquement le "crash" et redémarrera votre container. Ce processus ne devrait pas prendre plus de quelques secondes, soyez un petit peu patient ;) Si vous n'avez toujours pas accès à votre container après 5min environ, c'est qu'il y a un autre problème, n'hésitez pas à nous contacter.
 

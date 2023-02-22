@@ -169,7 +169,7 @@ Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin 
 
 Vous devez donc ici adapter la configuration de Gunicorn de la manière suivante :
 - Modifier `WorkingDirectory` en faisant pointer le chemin sur le dossier de votre projet Django qui contient le fichier `manage.py`
-- Modifier `ExecStart` en remplaçant `project` du dossier contenant le fichier `settings.py`
+- Modifier `ExecStart` en remplaçant `project` par le nom du dossier contenant le fichier `settings.py`
 
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
 

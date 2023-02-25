@@ -79,7 +79,7 @@ Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `
 Installer les dépendances des projets Django et Vue.js.
 
 ## Vue.js
-Pour Vue.js il suffit d'utiliser la commande `npm installée`.
+Pour Vue.js il suffit d'utiliser la commande `npm install`.
 
 ## Django
 Pour Django il y a plusieurs techniques, nous utiliserons celle qui consiste à créer un fichier `requirements.txt` et à utiliser ce fichier pour installer les dépendances.

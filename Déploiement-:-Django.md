@@ -157,7 +157,7 @@ Description=GUnicorn wsgi service
 [Service]
 User=django
 Group=www-data
-WorkingDirectory=/home/django/.project-default/backend
+WorkingDirectory=/home/django/.project-default/backend/
 ExecStart=/bin/sh -c "/usr/local/bin/gunicorn -w 3 project.wsgi"
 Restart=always
 

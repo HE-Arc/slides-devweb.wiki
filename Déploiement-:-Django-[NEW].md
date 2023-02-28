@@ -1,3 +1,5 @@
+**IMPORTANT** Cette documentation remplace le chapitre du même nom dans la documentation originale : https://github.com/HE-Arc/slides-devweb/wiki/D%C3%A9ploiement-:-Django
+
 # Nginx
 
 Nginx est utilisé comme serveur web sur le container. La configuration que vous devez modifier se trouve dans `/home/django/project/nginx.conf`.

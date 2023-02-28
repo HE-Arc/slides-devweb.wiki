@@ -92,6 +92,16 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 
 # Nginx
 
+**ATTENTION** Si vous utilisez un ou des systèmes qui nécessite à votre frontend et votre backend d'être exécuté sur le même domaine, vous devez lire et appliquer la nouvelle configuration de Nginx disponible ici --> https://github.com/HE-Arc/slides-devweb/wiki/D%C3%A9ploiement-:-Django-%5BNEW%5D
+
+Il y a plusieurs raisons qui pourraient justifier d'être sur le même domaine, la principale raison serait l'utilisation de cookie de sessions pour l'authentification, mais d'autres raisons non citées pourraient le justifier également...
+
+(L'authentification avec des tokens (JWT, autre) ne nécessite pas forcément d'avoir le back et le front sur le même domaine. C'est égal.)
+
+Si vous avez un doute, si oui ou non vous êtes concernés par cela, vous pouvez également suivre la nouvelle configuration en suivant le lien fourni. Cela vous demandera quelques modifications, mais vous garantira de pouvoir utiliser tous vos systèmes !
+
+---
+
 Nginx est utilisé comme serveur web sur le container. La configuration que vous devez modifier se trouve dans `/home/django/project/nginx.conf`.
 
 > La config de Nginx se trouve en réalité dans `/etc/nginx/sites-enabled/default`, nous avons modifié légèrement le serveur afin d'en créer un lien symbolique pour vous faciliter la tâche et éviter des problèmes de sauvegarde en cas de soucis avec le serveur.

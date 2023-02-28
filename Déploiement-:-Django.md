@@ -92,7 +92,7 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 
 # Nginx
 
-> **/!\ IMPORTANT /!\** Ce chapitre de la documentation a été mis à jour le 28.02.2023 avec une configuration Nginx plus flexible pour répondre à certains de cas de figure.
+> **/!\ IMPORTANT /!\\** Ce chapitre de la documentation a été mis à jour le 28.02.2023 avec une configuration Nginx plus flexible pour répondre à certains de cas de figure.
 >
 > Avant le back et le front n'étaient pas dans le même sous-domaine, ce qui pose des problèmes pour certains systèmes, comme l'authentification avec cookies de sessions et d'autres systèmes.
 >

@@ -10,27 +10,13 @@ Nginx est utilisé comme serveur web sur le container. La configuration que vous
 
 Configuration par défaut :
 ```nginx
-# Django
-server {
-    listen 80;
-    server_name _;
-
-    location / {
-        proxy_pass http://127.0.0.1:8000/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-
-    location /static/ {
-        alias /home/django/.project-default/backend/static/;
-    }
-}
-
-# Vuejs
 server {
     listen 81;
     server_name  _;
+
+    # Vuejs
     root   /home/django/.project-default/frontend/dist;
+
     location / {
         index  index.html;
         try_files $uri $uri/ index.html /index.html;
@@ -38,6 +24,16 @@ server {
     error_page   500 502 503 504  /50x.html;
     location = /50x.html {
         root   /usr/share/nginx/html;
+    }
+
+    # Django
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /api/static/ {
+        alias /home/django/.project-default/backend/static/;
     }
 }
 ```

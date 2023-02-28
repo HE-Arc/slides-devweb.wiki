@@ -101,6 +101,10 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 > Si vous avez déjà tout mis en place et ne souhaitez pas mettre à jour votre configuration Nginx, vous trouverez un backup de ce chapitre de la documentation ici : https://github.com/HE-Arc/slides-devweb/wiki/D%C3%A9ploiement-:-Django-%5BOLD%5D
 >
 > Si vous n'êtes pas sûr si vous avez besoin de ces modifications maintenant ou plus tard, je vous conseille de les appliquer, cela ne fera pas de mal. Cette configuration est simplement plus flexible, mais l'application de cette nouvelle configuration pourrait vous demander d'adapter un peu votre projet. Venez vers moi en cas de problèmes ou de questions.
+>
+> Ces modifications changent les URLs de votre back et de votre frontend !  
+> - frontend : `https://<PROJECT>.k8s.ing.he-arc.ch`
+> - backend : `https://<PROJECT>.k8s.ing.he-arc.ch/api`
 
 ---
 
@@ -189,13 +193,13 @@ Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec
 
 ## Allowed hosts
 
-Pour que votre serveur Django fonctionne en production, il faut au minimum modifier la variable `ALLOWED_HOSTS` dans le fichier `settings.py` et y mettre adresse de votre backend (ne pas mettre l'URL entière, juste l'adresse !) : `api-<PROJECT>.k8s.ing.he-arc.ch`
+Pour que votre serveur Django fonctionne en production, il faut au minimum modifier la variable `ALLOWED_HOSTS` dans le fichier `settings.py` et y mettre adresse de votre backend (ne pas mettre l'URL entière, juste l'adresse !) : `<PROJECT>.k8s.ing.he-arc.ch`
 
 ## Test
 
 A ce stade, votre backend devrait fonctionner.
 
-L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application backend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
 
 # Connexion à la base de données
 
@@ -224,7 +228,7 @@ Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jou
 A ce stade tout devrait fonctionner correctement.
 
 L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
-L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application backend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch/api`
 
 ---
 

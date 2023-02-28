@@ -92,13 +92,15 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 
 # Nginx
 
-**ATTENTION** Si vous utilisez un ou des systèmes qui nécessite à votre frontend et votre backend d'être exécuté sur le même domaine, vous devez lire et appliquer la nouvelle configuration de Nginx disponible ici --> https://github.com/HE-Arc/slides-devweb/wiki/D%C3%A9ploiement-:-Django-%5BNEW%5D
+**IMPORTANT** cette partie de la documentation a été mis à jour le 28.02.2023 avec une configuration Nginx plus flexible pour répondre à certains de cas de figure.
 
-Il y a plusieurs raisons qui pourraient justifier d'être sur le même domaine, la principale raison serait l'utilisation de cookie de sessions pour l'authentification, mais d'autres raisons non citées pourraient le justifier également...
+Avant le back et le front n'étaient pas dans le même sous-domaine, ce qui pose des problèmes pour certains systèmes, comme l'authentification avec cookies de sessions et d'autres systèmes.
 
-(L'authentification avec des tokens (JWT, autre) ne nécessite pas forcément d'avoir le back et le front sur le même domaine. C'est égal.)
+Si vous utilisez un système nécessitant d'être sur le même sous-domaine, vous pouvez simplement continuer la lecture.
 
-Si vous avez un doute, si oui ou non vous êtes concernés par cela, vous pouvez également suivre la nouvelle configuration en suivant le lien fourni. Cela vous demandera quelques modifications, mais vous garantira de pouvoir utiliser tous vos systèmes !
+Si vous avez déjà tout mis en place et ne souhaitez pas mettre à jour votre configuration Nginx, vous trouverez un backup de ce chapitre de la documentation ici : https://github.com/HE-Arc/slides-devweb/wiki/D%C3%A9ploiement-:-Django-%5BOLD%5D
+
+Si vous n'êtes pas sûr si vous avez besoin de ces modifications maintenant ou plus tard, je vous conseille de les appliquer, cela ne fera pas de mal. Cette configuration est simplement plus flexible, mais l'application de cette nouvelle configuration pourrait vous demander d'adapter un peu votre projet. Venez vers moi en cas de problèmes ou de questions.
 
 ---
 
@@ -167,7 +169,7 @@ Description=GUnicorn wsgi service
 [Service]
 User=django
 Group=www-data
-WorkingDirectory=/home/django/.project-default/backend/
+WorkingDirectory=/home/django/.project-default/backend
 ExecStart=/bin/sh -c "/usr/local/bin/gunicorn -w 3 project.wsgi"
 Restart=always
 

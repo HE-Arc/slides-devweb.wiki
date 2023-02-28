@@ -102,7 +102,7 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 >
 > Si vous n'êtes pas sûr si vous avez besoin de ces modifications maintenant ou plus tard, je vous conseille de les appliquer, cela ne fera pas de mal. Cette configuration est simplement plus flexible, mais l'application de cette nouvelle configuration pourrait vous demander d'adapter un peu votre projet. Venez vers moi en cas de problèmes ou de questions.
 >
-> Ces modifications changent les URLs de votre back et de votre frontend !  
+> Ces modifications changent les URLs de votre back et de votre front !  
 > - frontend : `https://<PROJECT>.k8s.ing.he-arc.ch`
 > - backend : `https://<PROJECT>.k8s.ing.he-arc.ch/api`
 

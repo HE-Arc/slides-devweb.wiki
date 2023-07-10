@@ -44,16 +44,24 @@ Exemple 2 : si vous souhaitez mettre en place un CICD, vous pourriez scripter le
 
 Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash ou redémarrage incontrôlé ou contrôlé de votre container, vous serez responsable de réaliser à nouveau toutes les étapes de configuration que vous avez réalisées la première fois.
 
-## Problème de droits sur le dossier `project`
+### Tests
 
-Il est possible que vous ayez des problèmes de droits sur le dossier `project`, si tel est le cas, c'est probablement que ce dossier appartient à l'utilisateur `root`.
+Afin de tester si votre script de redémarrage fonctionne correctement il faut faire redémarrer votre container, afin d'éviter que vous deviez venir nous demander de le faire toutes les 5min, vous pouvez simplement effectuer les étapes suivantes :
+1. Récupérer le PID du service `tail` en exécutant la commande `top` par exemple
+2. Exécuter la commande `sudo kill <PID>`, où <PID> peut être remplacé par le PID du service tail
 
-Pour résoudre ce problème il suffit de changer les permissions sur ce dossier en utilisant :
+Suite à cette commande, le container va "crash". Notre système Kubernetes prendra ensuite le relais en détectant automatiquement le "crash" et redémarrera votre container. Ce processus ne devrait pas prendre plus de quelques secondes, soyez un petit peu patient ;) Si vous n'avez toujours pas accès à votre container après 5min environ, c'est qu'il y a un autre problème, n'hésitez pas à nous contacter.
 
-```
-# permet de modifier la propriété du dossier "project"
-sudo chown laravel:www-data /home/laravel/project
-```
+### Logs
+
+Il existe également un fichier nommé `custom-start.log` qui stocke toutes les erreurs provoquées par votre script en cas de problème au démarrage du container. Cela vous sera utile en cas de redémarrage pour savoir si votre script à eu des soucis et lesquels, pas besoin donc de toucher à ce fichier, il est géré par le container lui-même.
+
+# Récupération de votre projet
+
+Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `/home/laravel/project/`. Utilisez idéalement SSH avec une clé de déploiement.
+
+> Source pour générer et utiliser des clés de déploiement : https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
+
 
 # Nginx
 

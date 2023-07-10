@@ -23,11 +23,26 @@ Connectez-vous en ssh avec l'utilisateur `laravel` avec la clé que vous avez aj
 ssh -p<PORT> laravel@157.26.64.211
 ```
 
-# Récupération de votre projet
+# Particularités de vos containers
+## Dossier sauvegardé
 
-Vous pouvez cloner votre projet sur le serveur de déploiement dans le dossier `/home/laravel/project/` et utilisez idéalement SSH avec une clé de déploiement.
+Tout se qui se trouve dans le dossier `/home/laravel/project/` seront sauvegardés. Nous avons donc mis en place des liens symboliques entre plusieurs fichiers de configuration placés à divers endroits sur votre container. Vous pourrez travailler uniquement dans le dossier project, afin de permettre d'éviter tout problème avec vos configurations en cas de redémarrage de votre container, plus de détails vous seront donnés dans la suite de cette documentation.
 
-> Source pour générer et utiliser des clés de déploiement : https://docs.github.com/en/developers/overview/managing-deploy-keys#deploy-keys
+En cas de modification / recréation du container, seul le contenu de ce dossier "project" sera restauré veillez à garder les éléments importants dans ce dossier.
+
+## Automatisation
+
+En cas de redémarrage de votre container, tout est supprimé et remis à zéro, sauf votre dossier "project".
+
+Dans certains cas vous pourriez avoir besoin d'installer des bibliothèques, avoir besoin de mettre en place un CICD, avoir besoin de démarrer certaines commandes pour automatiser une partie ou tout votre déploiement, etc.
+
+Afin de vous permettre de mettre ces choses en place, sans les perdre en cas de redémarrage et remise à zéro de votre container, nous vous avons mis en place un fichier nommé `custom-start.sh` placé dans le dossier sauvegardé "project". Ce fichier est un script qui est exécuté automatiquement à chaque redémarrage de votre container. 
+
+Exemple 1: si vous souhaitez installer automatiquement les dépendances de votre projet Django, vous pourriez imaginer de le faire via ce script.
+
+Exemple 2 : si vous souhaitez mettre en place un CICD, vous pourriez scripter les étapes de configuration afin de les automatiser.
+
+Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash ou redémarrage incontrôlé ou contrôlé de votre container, vous serez responsable de réaliser à nouveau toutes les étapes de configuration que vous avez réalisées la première fois.
 
 ## Problème de droits sur le dossier `project`
 

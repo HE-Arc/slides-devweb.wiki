@@ -3,7 +3,7 @@
 Ce wiki est destiné aux étudiants dlm3 qui suivent le cours de développement web à la [HE-Arc](https://www.he-arc.ch/ingenierie).
 
 ## Cours
-* [[Liste des projets|Projets-2022-2023]]
+* [[Liste des projets|Projets-2023-2024]]
 * Slides du cours : https://he-arc.github.io/slides-devweb/ (et sur le réseau de l'école)
 * Chat : https://gitter.im/HE-Arc (lié à l'entité HE-Arc gh, loggez-vous)
 * Informations sur le serveur de déploiement [[Laravel|Déploiement-:-Laravel]] et [[Django|Déploiement-:-Django]]

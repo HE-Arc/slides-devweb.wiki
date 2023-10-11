@@ -7,11 +7,11 @@
 
 # Infos du container
 
-- Image Docker : basée sur debian bullseye 11.5
+- Image Docker : basée sur debian bullseye 11.6
 - Nginx : 1.18.0
-- PHP : 8.1
-- Node.js : 16.17
-- NPM : 8.15
+- PHP : 8.2.4
+- Node.js : 18.18
+- NPM : 9.8.1
 
 # Connexion ssh au container
 

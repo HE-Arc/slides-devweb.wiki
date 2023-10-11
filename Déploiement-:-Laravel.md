@@ -44,6 +44,14 @@ Exemple 2 : si vous souhaitez mettre en place un CICD, vous pourriez scripter le
 
 Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash ou redémarrage incontrôlé ou contrôlé de votre container, vous serez responsable de réaliser à nouveau toutes les étapes de configuration que vous avez réalisées la première fois.
 
+## Ajout de clé SSH supplémentaire
+Pour ajouter des clés SSH supplémentaires sur vos serveur, vous pouvez utiliser la commande suivante dans le script de démarrage `custom-starth.sh`.
+```sh
+echo "SSHKEY" >> /home/laravel/.ssh/authorized_keys
+```
+
+Remplacer `SSHKEY` par le contenu d'une clé publique et dupliquer la ligne si vous souhaitez en ajouter d'autre.
+
 ### Tests
 
 Afin de tester si votre script de redémarrage fonctionne correctement il faut faire redémarrer votre container, afin d'éviter que vous deviez venir nous demander de le faire toutes les 5min, vous pouvez simplement effectuer les étapes suivantes :

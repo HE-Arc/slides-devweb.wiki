@@ -47,12 +47,12 @@ Vous n'êtes évidemment pas obligé de faire cela, mais dans le cas d'un crash 
 ## ⚠️[IMPORTANT] Ajout de clé SSH supplémentaire⚠️
 Pour ajouter des clés SSH supplémentaires sur vos serveur, vous pouvez utiliser la commande suivante dans le script de démarrage `custom-starth.sh`.
 ```sh
-echo "SSHKEY" >> /home/laravel/.ssh/authorized_keys
+echo $'\nSSHKEY' >> /home/laravel/.ssh/authorized_keys
 ```
 
-Remplacer `SSHKEY` par le contenu d'une clé publique et dupliquer la ligne si vous souhaitez en ajouter d'autre.
+Remplacer `SSHKEY` par le contenu d'une clé publique et dupliquer la ligne si vous souhaitez en ajouter d'autre. Le **$** permet de prendre en compte le retour de ligne ajouter après le single quote du début.
 
-### Tests
+### Redémarrer le container et tester le script de démarrage
 
 Afin de tester si votre script de redémarrage fonctionne correctement il faut faire redémarrer votre container, afin d'éviter que vous deviez venir nous demander de le faire toutes les 5min, vous pouvez simplement effectuer les étapes suivantes :
 1. Récupérer le PID du service `tail` en exécutant la commande `top` par exemple

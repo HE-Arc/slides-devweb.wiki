@@ -7,13 +7,13 @@
 
 # Infos du container
 
-- Image Docker : Ubuntu 22.04.1 LTS
+- Image Docker : Ubuntu 22.04.3 LTS
 - Nginx : 1.18.0
-- Gunicorn : 20.1.0
-- Python : 3.10.6
+- Gunicorn : 21.2.0
+- Python : 3.10.12 & 3.12.1
 - pip : 22.0.2
-- Node.js : 18.13.0
-- NPM : 8.15
+- Node.js : 20.11.0
+- NPM : 10.2.4
 
 # Connexion ssh au container
 
@@ -92,7 +92,7 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 
 # Nginx
 
-> **/!\ IMPORTANT /!\\** Ce chapitre de la documentation a été mis à jour le 28.02.2023 avec une configuration Nginx plus flexible pour répondre à certains de cas de figure.
+> **/!\ IMPORTANT /!\** Ce chapitre de la documentation a été mis à jour le 31.01.2023 avec une configuration Nginx plus flexible pour répondre à certains de cas de figure.
 >
 > Avant le back et le front n'étaient pas dans le même sous-domaine, ce qui pose des problèmes pour certains systèmes, comme l'authentification avec cookies de sessions et d'autres systèmes.
 >
@@ -104,7 +104,7 @@ Dirigez-vous sur le serveur de production et récupérez les modifications afin 
 >
 > Ces modifications changent les URLs de votre back et de votre front !  
 > - frontend : `https://<PROJECT>.k8s.ing.he-arc.ch`
-> - backend : `https://<PROJECT>.k8s.ing.he-arc.ch/api`
+> - backend : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
 ---
 
@@ -114,13 +114,27 @@ Nginx est utilisé comme serveur web sur le container. La configuration que vous
 
 Configuration par défaut :
 ```nginx
+# Django
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /static/ {
+        alias /home/django/.project-default/backend/static/;
+    }
+}
+
+# Vuejs
 server {
     listen 81;
     server_name  _;
-
-    # Vuejs
     root   /home/django/.project-default/frontend/dist;
-
     location / {
         index  index.html;
         try_files $uri $uri/ index.html /index.html;
@@ -128,16 +142,6 @@ server {
     error_page   500 502 503 504  /50x.html;
     location = /50x.html {
         root   /usr/share/nginx/html;
-    }
-
-    # Django
-    location /api/ {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-    location /api/static/ {
-        alias /home/django/.project-default/backend/static/;
     }
 }
 ```
@@ -170,12 +174,14 @@ Description=GUnicorn wsgi service
 User=django
 Group=www-data
 WorkingDirectory=/home/django/.project-default/backend
-ExecStart=/bin/sh -c "/usr/local/bin/gunicorn -w 3 project.wsgi"
+ExecStart=/bin/sh -c "/usr/local/bin/gunicorn -w 3 --error-logfile /home/django/project/gunicorn-logs.log project.wsgi"
 Restart=always
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+> ⚠️ REMARQUE ! `--error-logfile ...` est nécessaire, car sinon les erreurs sont redirigés par défaut sur `STDERR`, et comme gunicorn tourne dans un process elles vont dans le vide absolu...
 
 Pour pouvoir déployer une app Python, Django dans notre cas, nous avons besoin d'un serveur WSGI (qui comprend le langage Python) et d'un serveur web (qui s'occupe de la communication entre client et serveur WSGI). Dans notre cas Gunicorn joue le rôle du serveur WSGI et Nginx le rôle du serveur web.
 
@@ -183,9 +189,11 @@ Vous devez donc ici adapter la configuration de Gunicorn de la manière suivante
 - Modifier `WorkingDirectory` en faisant pointer le chemin sur le dossier de votre projet Django qui contient le fichier `manage.py`
 - Modifier `ExecStart` en remplaçant `project` par le nom du dossier contenant le fichier `settings.py`
 
+> Se référer à la documentation de Django pour le déploiement d'une application (https://docs.djangoproject.com/en/5.0/howto/deployment/#how-to-deploy-django)
+
 Si vous changez la configuration Gunicorn, vous devrez redémarrer Gunicorn avec `sudo systemctl restart gunicorn`.
 
-> `sudo systemctl status gunicorn` peu vous aider à comprendre ce qu'il se passe en cas de problème
+> `sudo systemctl status gunicorn` peu vous aider à comprendre ce qu'il se passe en cas de problème. Ne pas oublier de regarder les logs aussi !!!
 
 > Si vous avez l'impression que le restart n'a pas d'effet, vous pouvez utiliser `sudo systemctl stop gunicorn` et vérifier que le processus a bien été supprimé avec `top` puis le restart.
 
@@ -199,7 +207,7 @@ Pour que votre serveur Django fonctionne en production, il faut au minimum modif
 
 A ce stade, votre backend devrait fonctionner.
 
-L'url de votre application backend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
+L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
 # Connexion à la base de données
 
@@ -228,7 +236,7 @@ Si vous avez besoin que Nginx serve vos fichiers static, il faudra mettre à jou
 A ce stade tout devrait fonctionner correctement.
 
 L'url de votre application frontend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch`
-L'url de votre application backend est la suivante : `https://<PROJECT>.k8s.ing.he-arc.ch/api`
+L'url de votre application backend est la suivante : `https://api-<PROJECT>.k8s.ing.he-arc.ch`
 
 ---
 

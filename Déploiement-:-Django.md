@@ -10,7 +10,7 @@
 - Image Docker : Ubuntu 22.04.3 LTS
 - Nginx : 1.18.0
 - Gunicorn : 21.2.0
-- Python : 3.10.12 & 3.12.1
+- Python : 3.10.12
 - pip : 22.0.2
 - Node.js : 20.11.0
 - NPM : 10.2.4

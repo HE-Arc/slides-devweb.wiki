@@ -7,13 +7,13 @@
 
 # Infos du container
 
-- Image Docker : Ubuntu 22.04.3 LTS
-- Nginx : 1.18.0
-- Gunicorn : 21.2.0
-- Python : 3.10.12
-- pip : 22.0.2
-- Node.js : 20.11.0
-- NPM : 10.2.4
+- Image Docker : Ubuntu 24.04.3 LTS
+- Nginx : 1.24.0
+- Hypercorn: 0.18.0
+- Python : 3.12.3
+- pip : 24.0
+- Node.js : 24.13.0
+- NPM : 11.6.2
 
 # Connexion ssh au container
 
